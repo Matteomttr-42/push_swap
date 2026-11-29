@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 11:06:08 by mamatter          #+#    #+#             */
-/*   Updated: 2026/11/04 17:54:27 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/11/29 16:05:40 by qumessen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ typedef struct s_list
 {
 	struct s_list	*previous;
 	int				content;
+	int				index;
 	struct s_list	*next;
 }	t_list;
 
