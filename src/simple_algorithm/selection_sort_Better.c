@@ -6,38 +6,12 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:30:31 by qumessen          #+#    #+#             */
-/*   Updated: 2026/11/29 05:50:48 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/11/29 13:59:06 by qumessen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
 #include <stdio.h>
 #include <stdbool.h>
-
-void	print_lst(t_list *lst)
-{
-	while (1)
-	{
-		printf("[%d]\n", lst->content);
-		lst = lst->next;
-		if (lst->next == NULL)
-		{
-			printf("[%d]\n", lst->content);
-			printf("{NULL}");
-			break ;
-		}
-	}
-	printf("\n");
-}
-int	lst_is_sort(t_list *lst)
-{
-	while (lst->next)
-	{
-		if (lst->content > lst->next->content)
-			return (0);
-		lst = lst->next;
-	}
-	return (1);
-}
 
 size_t	long_sort(t_list **a, t_list **b, long int less)
 {
@@ -61,31 +35,6 @@ size_t	long_sort(t_list **a, t_list **b, long int less)
 	return (count);
 }
 
-
-// trouve la plus petite valeur de la liste, renvoie sont index (en negatif si elle se trouve a plus de la moitier de la liste complete)
-long int	take_less(t_list *tmp)
-{
-	long int	i;
-	long int	j;
-	long int	less;
-
-	i = 0;
-	j = 0;
-	less = tmp->content;
-	while (tmp)
-	{
-		if (tmp->content < less)
-		{
-			less = tmp->content;
-			i = j;
-		}
-		tmp = tmp->next;
-		j++;
-	}
-	if (i > j / 2)
-		i = i * -1;
-	return (i);
-}
 size_t	selection_sort(t_list **a, t_list **b)
 {
 	size_t	count;
