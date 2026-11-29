@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 08:58:02 by mamatter          #+#    #+#             */
-/*   Updated: 2026/11/19 18:14:40 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/11/29 14:07:48 by qumessen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,14 +16,18 @@
 # include "src/libft/libft.h"
 # include <stdlib.h>
 
-void	redirect(char *flag, t_list **stack_a, t_list **stack_b);
-t_list	*get_tab(int argc, char **argv, char **flag);
-int		swap(t_list **lst);
-int		dual_swap(t_list **a, t_list **b);
-int		push(t_list **add, t_list **taken);
-int		rotate(t_list **lst);
-int		dual_rotate(t_list **a, t_list **b);
-int		reverse_rotate(t_list **lst);
-int		dual_reverse_rotate(t_list **a, t_list **b);
+void		redirect(char *flag, t_list **stack_a, t_list **stack_b);
+t_list		*get_tab(int argc, char **argv, char **flag);
+int			swap(t_list **lst);
+int			dual_swap(t_list **a, t_list **b);
+int			push(t_list **add, t_list **taken);
+int			rotate(t_list **lst);
+int			dual_rotate(t_list **a, t_list **b);
+int			reverse_rotate(t_list **lst);
+int			dual_reverse_rotate(t_list **a, t_list **b);
+int			lst_is_sort(t_list *lst);
+void		print_lst(t_list *lst);
+long int	take_less(t_list *tmp);
+long int	take_more(t_list *tmp);
 
 #endif
