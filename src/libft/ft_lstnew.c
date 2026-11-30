@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 13:49:28 by mamatter          #+#    #+#             */
-/*   Updated: 2026/11/18 15:49:04 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:14:15 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,9 @@ t_list	*ft_lstnew(int content)
 	node = malloc(sizeof(t_list));
 	if (!node)
 		return (NULL);
-	node->previous = NULL;
+	node->index = 0;
 	node->content = content;
+	node->previous = NULL;
 	node->next = NULL;
 	return (node);
 }

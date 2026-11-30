@@ -3,85 +3,92 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
+/*   By: mamatter <mamatter@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/18 11:24:35 by mamatter          #+#    #+#             */
-/*   Updated: 2026/11/18 17:05:07 by mamatter         ###   ########.fr       */
+/*   Created: 2026/10/23 10:07:55 by mamatter          #+#    #+#             */
+/*   Updated: 2026/11/18 10:16:33 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <stdlib.h>
 
-char	*ft_substr(char const *s, unsigned int start, size_t len)
+/* Returns the number of words using a separator */
+static int	ft_count_word(char const *s, char c)
 {
-	char	*sub;
-	size_t	i;
-	size_t	s_len;
+	int	len;
+	int	i;
 
-	if (!s)
-		return (NULL);
-	s_len = ft_strlen(s);
-	if (start >= s_len)
-	{
-		sub = malloc(1 * sizeof(char));
-		return (sub);
-	}
-	if (len > s_len - start)
-		len = s_len - start;
-	sub = malloc((len + 1) * sizeof(char));
-	if (!sub)
-		return (NULL);
 	i = 0;
-	while (i < len && s[start + i])
+	len = 0;
+	if (!s)
+		return (0);
+	while (s[i])
 	{
-		sub[i] = s[start + i];
-		i++;
+		if (s[i] != c)
+		{
+			len++;
+			while (s[i] && s[i] != c)
+				i++;
+		}
+		else
+			i++;
 	}
-	sub[i] = '\0';
-	return (sub);
+	return (len);
 }
 
-static int	ft_add_word(t_list **lst, char const *s, int start, int len)
+/* Free all instances in the array */
+static char	**ft_free_all(char **lst, int size)
 {
-	char	*word;
-	t_list	*node;
-
-	word = ft_substr(s, start, len);
-	if (!word)
-		return (0);
-	node = ft_lstnew(ft_atoi(word));
-	free(word);
-	if (!node)
-		return (0);
-	ft_lstadd_back(lst, node);
-	return (1);
+	while (size > 0)
+	{
+		size--;
+		free(lst[size]);
+	}
+	free(lst);
+	return (NULL);
 }
 
-t_list	*ft_split(char const *s, char c)
+/* Create an array containing the words */
+static char	**ft_fill(char **lst, char const *s, char c, int i)
 {
-	t_list	*lst;
-	int		i;
-	int		start;
+	int	start;
+	int	a;
 
-	if (!s)
-		return (NULL);
-	lst = NULL;
-	i = 0;
+	a = 0;
 	while (s[i])
 	{
 		if (s[i] != c)
 		{
 			start = i;
 			while (s[i] && s[i] != c)
-				i++;
-			if (!ft_add_word(&lst, s, start, i - start))
+				i += 1;
+			lst[a] = ft_substr(s, start, i - start);
+			if (!lst[a])
 			{
-				free(lst);
+				lst = ft_free_all(lst, a);
 				return (NULL);
 			}
+			a++;
 		}
 		else
-			i++;
+			i += 1;
 	}
+	return (lst);
+}
+
+/* Cuts a string at each delimiter and returns an array of strings. */
+char	**ft_split(char const *s, char c)
+{
+	char	**lst;
+	int		i;
+
+	i = 0;
+	if (!s)
+		return (NULL);
+	lst = ft_calloc(ft_count_word(s, c) + 1, sizeof(char *));
+	if (!lst)
+		return (NULL);
+	lst = ft_fill(lst, s, c, i);
 	return (lst);
 }

@@ -5,13 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/18 11:30:55 by mamatter          #+#    #+#             */
-/*   Updated: 2026/11/18 15:35:16 by mamatter         ###   ########.fr       */
+/*   Created: 2026/11/02 09:05:32 by mamatter          #+#    #+#             */
+/*   Updated: 2026/11/04 16:23:25 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
+/* Converts the start of a string into an `int`. */
 int	ft_atoi(const char *nptr)
 {
 	int	i;

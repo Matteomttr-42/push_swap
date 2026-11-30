@@ -6,13 +6,13 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:44:03 by mamatter          #+#    #+#             */
-/*   Updated: 2026/11/19 10:51:44 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:46:34 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-static int	ft_isdigit(char *tab)
+static int	ft_isdigit_prenium(char *tab)
 {
 	int	j;
 
@@ -27,7 +27,17 @@ static int	ft_isdigit(char *tab)
 	return (0);
 }
 
-static char	*fill_tab(int argc, char **argv, int i)
+bool	bench_search(char **argv, int *i)
+{
+	if (ft_strcmp(argv[*i], "--bench"))
+	{
+		*i += 1;
+		return (true);
+	}
+	return (false);
+}
+
+static char	*fill_tab(int argc, char **argv, int i, bool *bench_flag)
 {
 	char	*tmp;
 	char	*tab;
@@ -38,6 +48,7 @@ static char	*fill_tab(int argc, char **argv, int i)
 	{
 		while (argv[i])
 		{
+			*bench_flag = bench_search(argv, &i);
 			tmp = ft_strjoin(tab, argv[i]);
 			free(tab);
 			tab = tmp;
@@ -48,11 +59,14 @@ static char	*fill_tab(int argc, char **argv, int i)
 		}
 	}
 	else
+	{
 		tab = argv[i];
+		*bench_flag = bench_search(argv, &i);
+	}
 	return (tab);
 }
 
-t_list	*get_tab(int argc, char **argv, char **flag)
+t_list	*get_tab(int argc, char **argv, char **flag, bool *bench_flag)
 {
 	t_list	*new_stack;
 	int		i;
@@ -64,14 +78,14 @@ t_list	*get_tab(int argc, char **argv, char **flag)
 		*flag = argv[1];
 		i++;
 	}
-	tab = fill_tab(argc, argv, i);
-	if (ft_isdigit(tab))
+	tab = fill_tab(argc, argv, i, bench_flag);
+	if (ft_isdigit_prenium(tab))
 	{
 		free(tab);
 		ft_printf("Error\n");
 		return (NULL);
 	}
-	new_stack = ft_split(tab, ' ');
+	new_stack = ft_lstsplit(tab, ' ');
 	free(tab);
 	return (new_stack);
 }

@@ -14,10 +14,12 @@
 # define PUSH_SWAP_H
 
 # include "src/libft/libft.h"
+#include <stddef.h>
 # include <stdlib.h>
+# include <stdbool.h>
 
-void		redirect(char *flag, t_list **stack_a, t_list **stack_b);
-t_list		*get_tab(int argc, char **argv, char **flag);
+size_t		redirect(char *flag, t_list **stack_a, t_list **stack_b);
+t_list		*get_tab(int argc, char **argv, char **flag, bool *bench_flag);
 int			swap(t_list **lst);
 int			dual_swap(t_list **a, t_list **b);
 int			push(t_list **add, t_list **taken);
@@ -29,5 +31,7 @@ int			lst_is_sort(t_list *lst);
 void		print_lst(t_list *lst);
 long int	take_less(t_list *tmp);
 long int	take_more(t_list *tmp);
+size_t		selection_sort(t_list **lst, t_list **lst2);
+size_t		chunk_based_sorting(t_list **a, t_list **b);
 
 #endif

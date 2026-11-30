@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:05:31 by qumessen          #+#    #+#             */
-/*   Updated: 2026/11/30 16:53:51 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:43:35 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,11 +78,8 @@ size_t	sorting_by_chunk(t_list **a, t_list **b)
 size_t	chunk_based_sorting(t_list **a, t_list **b)
 {
 	size_t	count;
-	t_list	*tmp;
-	int	more;
-	int	more_tmp;
-
-	tmp = *b;
+	int		more;
+	int		more_tmp;
 
 	assign_index(*a);
 	count =	sorting_by_chunk(a, b);
@@ -104,24 +101,4 @@ size_t	chunk_based_sorting(t_list **a, t_list **b)
 		count += push(a, b);
 	}
 	return (count);
-}
-
-int	main(void)
-{
-	t_list	n10 = {NULL, 60, 0, NULL};
-	t_list	n9 = {NULL, 100, 0, &n10};
-	t_list	n8 = {NULL, 50, 0, &n9};
-	t_list	n7 = {NULL, 80, 0, &n8};
-	t_list	n6 = {NULL, -20, 0, &n7};
-	t_list	n5 = {NULL, 90, 0, &n6};
-	t_list	n4 = {NULL, 70, 0, &n5};
-	t_list	n3 = {NULL, 10, 0, &n4};
-	t_list	n2 = {NULL, 30, 0, &n3};
-	t_list	n1 = {NULL, 40, 0, &n2};
-	t_list	*a = &n1;
-	t_list *b;
-	b = malloc(sizeof(t_list) * 100);
-	printf("COUNT : [%zu]\n", chunk_based_sorting(&a, &b));
-	print_lst(a);
-	return (0);
 }

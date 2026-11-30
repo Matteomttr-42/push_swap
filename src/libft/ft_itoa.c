@@ -3,29 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_itoa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
+/*   By: mamatter <mamatter@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/18 14:33:32 by mamatter          #+#    #+#             */
-/*   Updated: 2026/11/18 15:34:31 by mamatter         ###   ########.fr       */
+/*   Created: 2026/10/23 15:59:22 by mamatter          #+#    #+#             */
+/*   Updated: 2026/11/16 15:43:06 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static char	*ft_strcpy(char *dest, const char *src)
-{
-	int	i;
-
-	i = 0;
-	while (src[i])
-	{
-		dest[i] = src[i];
-		i++;
-	}
-	dest[i] = '\0';
-	return (dest);
-}
-
+/* Reverse a character string. */
 static char	*ft_rev_int_tab(char *tab, int size)
 {
 	int		first;
@@ -45,6 +32,7 @@ static char	*ft_rev_int_tab(char *tab, int size)
 	return (tab);
 }
 
+/* Returns the length of a integer. */
 static int	ft_nbrlen(int nb)
 {
 	int	len;
@@ -62,6 +50,7 @@ static int	ft_nbrlen(int nb)
 	return (len);
 }
 
+/* Converts an integer into a string. */
 static char	*ft_reelitoa(char *str, int n, int *i, int len)
 {
 	if (n < 0)
@@ -78,6 +67,7 @@ static char	*ft_reelitoa(char *str, int n, int *i, int len)
 	return (str);
 }
 
+/* Verification for converts an integer into a string. */
 char	*ft_itoa(int n)
 {
 	char	*str;
@@ -86,7 +76,7 @@ char	*ft_itoa(int n)
 
 	i = 0;
 	len = ft_nbrlen(n);
-	str = malloc((len + 1) * sizeof(char));
+	str = ft_calloc((len + 1), sizeof(char));
 	if (!str)
 		return (NULL);
 	if (n == -2147483648)
