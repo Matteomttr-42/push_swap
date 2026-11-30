@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:05:31 by qumessen          #+#    #+#             */
-/*   Updated: 2026/11/29 16:12:00 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:53:51 by qumessen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,6 +81,7 @@ size_t	chunk_based_sorting(t_list **a, t_list **b)
 	t_list	*tmp;
 	int	more;
 	int	more_tmp;
+
 	tmp = *b;
 
 	assign_index(*a);
@@ -96,6 +97,7 @@ size_t	chunk_based_sorting(t_list **a, t_list **b)
 		}
 		while (more < 0)
 		{
+			more += ft_lstsize(*b);
 			count += reverse_rotate(b);
 			more++;
 		}
@@ -106,11 +108,11 @@ size_t	chunk_based_sorting(t_list **a, t_list **b)
 
 int	main(void)
 {
-	t_list	n10 = {NULL, 150, 0, NULL};
+	t_list	n10 = {NULL, 60, 0, NULL};
 	t_list	n9 = {NULL, 100, 0, &n10};
 	t_list	n8 = {NULL, 50, 0, &n9};
 	t_list	n7 = {NULL, 80, 0, &n8};
-	t_list	n6 = {NULL, 20, 0, &n7};
+	t_list	n6 = {NULL, -20, 0, &n7};
 	t_list	n5 = {NULL, 90, 0, &n6};
 	t_list	n4 = {NULL, 70, 0, &n5};
 	t_list	n3 = {NULL, 10, 0, &n4};
