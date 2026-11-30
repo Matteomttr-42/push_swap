@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:28:26 by mamatter          #+#    #+#             */
-/*   Updated: 2026/11/30 16:44:55 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:59:36 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static int	ft_add_word(t_list **lst, char const *s, int start, int len)
 	word = ft_substr(s, start, len);
 	if (!word)
 		return (0);
-	node = ft_lstnew(word);
+	node = ft_lstnew(ft_atoi(word));
 	free(word);
 	if (!node)
 		return (0);
