@@ -6,18 +6,18 @@
 /*   By: mamatter <mamatter@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 11:50:01 by mamatter          #+#    #+#             */
-/*   Updated: 2026/11/30 18:54:39 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/11/30 19:02:29 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
 /* Builds a new list from the results of a function. */
-t_list	*ft_lstmap(t_list *lst, void *(*f)(int), void (*del)(int))
+t_list	*ft_lstmap(t_list *lst, int (*f)(int), void (*del)(int))
 {
 	t_list	*new_lst;
 	t_list	*tmp;
-	void	*content_tmp;
+	int		content_tmp;
 
 	if (!lst || !f || !del)
 		return (NULL);
