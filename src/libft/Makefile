@@ -70,7 +70,7 @@ OBJS= $(SRCS:.c=.o)
 all: $(NAME)
 
 # Compile everything into an archive
-$(NAME): $(OBJS) $(PRINTF)
+$(NAME): $(OBJS) 
 	@$(AR) $(ARFLAGS) $(NAME) $(OBJS)
 	@echo "Archive created successfully!"
 

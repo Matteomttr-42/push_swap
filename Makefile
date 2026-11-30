@@ -20,20 +20,20 @@ SRCS= $(SRC_DIR)/main.c \
 		$(SRC_DIR)/helpfull_function/print_lst.c \
 		$(SRC_DIR)/helpfull_function/take_less.c \
 		$(SRC_DIR)/helpfull_function/take_more.c \
-		$(SRC_DIR)/parse/get_tab.c \
 		
 OBJS = $(SRCS:%.c=%.o)
 
 all: $(NAME)
 
-$(PRINTF): printf
-	@make --silent -C printf
+$(LIBFT):
+	@make --silent -C src/libft
 
-$(LIBFT): src/libft
-	@make --silent -C libft
+$(PRINTF):
+	@make --silent -C src/libft/printf
+
 	
-$(NAME): $(OBJS) $(LIBFT) $(PRINTF)
-	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(PRINTF) -o $(NAME)
+$(NAME): $(OBJS) $(PRINTF) $(LIBFT)
+	$(CC) $(CFLAGS) $(OBJS) $(PRINTF) $(LIBFT) -o $(NAME)
 	@echo "Archive created successfully!"
 
 %.o: %.c
@@ -41,14 +41,14 @@ $(NAME): $(OBJS) $(LIBFT) $(PRINTF)
 
 clean:
 	@rm -f $(OBJS)
-	@make --silent -C libft clean
-	@make --silent -C printf clean
+	@make --silent -C src/libft clean
+	@make --silent -C src/libft/printf clean
 	@echo "Object successfully deleted!"
-	
+
 fclean: clean
 	@rm -f $(NAME)
-	@make --silent -C printf fclean
-	@make --silent -C libft fclean
+	@make --silent -C src/libft/printf fclean
+	@make --silent -C src/libft fclean
 	@echo "Archive successfully deleted!"
 
 re: fclean all

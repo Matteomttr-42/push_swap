@@ -14,7 +14,8 @@
 # define PUSH_SWAP_H
 
 # include "src/libft/libft.h"
-#include <stddef.h>
+# include "src/libft/printf/ft_printf.h"
+# include <stddef.h>
 # include <stdlib.h>
 # include <stdbool.h>
 

@@ -16,7 +16,6 @@
 /* inclusion of necessary libraries */
 # include <unistd.h>
 # include <stdlib.h>
-# include "printf/ft_printf.h"
 
 /* Structure of the linked list t_list */
 typedef struct s_list
