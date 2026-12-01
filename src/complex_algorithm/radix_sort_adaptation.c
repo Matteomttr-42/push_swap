@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:05:39 by qumessen          #+#    #+#             */
-/*   Updated: 2026/11/30 20:08:49 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:18:00 by qumessen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
@@ -26,16 +26,16 @@ unsigned int	ft_bit_index_max(t_list *a)
 	return (bit_count);
 }
 
-void	assign_index(t_list *a)
+void	assign_index(t_list **a)
 {
 	t_list	*current;
 	t_list	*tmp;
 
-	current = a;
+	current = *a;
 	while (current)
 	{
-		current->index = 0;
-		tmp = a;
+		current->index = 1;
+		tmp = *a;
 		while (tmp)
 		{
 			if (tmp->content < current->content)
@@ -46,19 +46,19 @@ void	assign_index(t_list *a)
 	}
 }
 
-// int	ft_rank_have_bit0(t_list *a, unsigned int bit_index)
-// {
-	// t_list	*tmp;
-// 
-	// tmp = a;
-	// while (tmp)
-	// {
-		// if ((tmp->index >> bit_index & 1) == 0)
-			// return(1);
-		// tmp = tmp->next;
-	// }
-	// return (0);
-// }
+int	ft_rank_have_bit0(t_list *a, unsigned int bit_index)
+{
+	t_list	*tmp;
+
+	tmp = a;
+	while (tmp)
+	{
+		if ((tmp->index >> bit_index & 1) == 0)
+			return(1);
+		tmp = tmp->next;
+	}
+	return (0);
+}
 
 size_t	radix_sort_adaptation(t_list **a, t_list **b)
 {
@@ -68,39 +68,41 @@ size_t	radix_sort_adaptation(t_list **a, t_list **b)
 
 	count = 0;
 	bit_index = 0;
+	assign_index(a);
 	while (bit_index < bit_index_max)
 	{
-		while (*a)
+		while (ft_rank_have_bit0(*a, bit_index))
 		{
 			if (((*a)->index >> bit_index & 1) == 0)
 				count += push(b, a);
 			else
 				count += rotate(a);
 		}
-		while (*b)
+		while ((*b)->next)
 			count += push(a, b);
 		bit_index++;
 	}
 	return (count);
 }
 
-#include <stdio.h>
-int	main(void)
-{
-	t_list	n10 = {NULL, 0, 90, NULL};
-	t_list	n9 = {NULL, 0, 40, &n10};
-	t_list	n8 = {NULL, 0, 60, &n9};
-	t_list	n7 = {NULL, 0, 70, &n8};
-	t_list	n6 = {NULL, 0, 100, &n7};
-	t_list	n5 = {NULL, 0, 20, &n6};
-	t_list	n4 = {NULL, 0, 80, &n5};
-	t_list	n3 = {NULL, 0, 10, &n4};
-	t_list	n2 = {NULL, 0, 30, &n3};
-	t_list	n1 = {NULL, 0, 50, &n2};
-	t_list	*a = &n1;
-	t_list *b;
-	b = malloc(sizeof(t_list) * 100);
-	printf("COUNT : [%zu]\n", radix_sort_adaptation(&a, &b));
-	print_lst(a);
-	return (0);
-}
+// #include <stdio.h>
+// int	main(void)
+// {
+	// t_list	n10 = {NULL, 0, 90, NULL};
+	// t_list	n9 = {NULL, 0, 40, &n10};
+	// t_list	n8 = {NULL, 0, 60, &n9};
+	// t_list	n7 = {NULL, 0, 70, &n8};
+	// t_list	n6 = {NULL, 0, 100, &n7};
+	// t_list	n5 = {NULL, 0, 20, &n6};
+	// t_list	n4 = {NULL, 0, 80, &n5};
+	// t_list	n3 = {NULL, 0, 10, &n4};
+	// t_list	n2 = {NULL, 0, 30, &n3};
+	// t_list	n1 = {NULL, 0, 50, &n2};
+	// t_list	*a = &n1;
+	// t_list	b1 = {NULL, 0, 0, NULL};
+	// t_list *b;
+	// b = &b1;
+	// printf("COUNT : [%zu]\n", radix_sort_adaptation(&a, &b));
+	// print_lst(a);
+	// return (0);
+// }
