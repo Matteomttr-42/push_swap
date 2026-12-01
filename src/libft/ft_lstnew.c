@@ -22,7 +22,6 @@ t_list	*ft_lstnew(int content)
 		return (NULL);
 	node->index = 0;
 	node->content = content;
-	node->previous = NULL;
 	node->next = NULL;
 	return (node);
 }
