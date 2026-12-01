@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:44:03 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/01 12:17:50 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/01 15:50:23 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,13 +79,13 @@ t_list	*get_tab(int argc, char **argv, char **flag, bool *bench_flag)
 	tab = fill_tab(argc, argv, i, bench_flag);
 	if (!tab)
 	{
-		ft_printf("Error\n");
+		ft_dprintf(1, "Error\n");
 		return (NULL);
 	}
 	if (ft_isdigit_prenium(tab))
 	{
 		free(tab);
-		ft_printf("Error\n");
+		ft_dprintf(1, "Error\n");
 		return (NULL);
 	}
 	new_stack = ft_lstsplit(tab, ' ');

@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_printf.h                                        :+:      :+:    :+:   */
+/*   ft_dprintf.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -10,15 +10,13 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef FT_PRINTF_H
-# define FT_PRINTF_H
+#ifndef FT_DPRINTF_H
+# define FT_DPRINTF_H
 
-/* Inclusion of necessary libraries */
 # include <stdarg.h>
 # include <unistd.h>
 # include "../libft.h"
 
-/* Main function */
-int 	ft_printf(const char *format, ...)	__attribute__ ((format (printf, 1, 2)));
+int 	ft_dprintf(int fd, const char *format, ...);
 
 #endif

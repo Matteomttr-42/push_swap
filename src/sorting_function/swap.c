@@ -6,13 +6,13 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:44:45 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/01 11:36:55 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/01 15:28:51 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-int	swap(t_list **lst, char lst_char)
+char	*swap(t_list **lst, char *lst_char, char *lst_arg)
 {
 	t_list	*tmp;
 
@@ -21,16 +21,16 @@ int	swap(t_list **lst, char lst_char)
 	tmp->next = (*lst)->next;
 	(*lst)->next = tmp;
 	if (lst_char)
-		ft_printf("s%c\n", lst_char);
-	return (1);
+		lst_arg = ft_save(lst_char, lst_arg);
+	return (lst_arg);
 }
 
-int	dual_swap(t_list **a, t_list **b)
+char	*dual_swap(t_list **a, t_list **b, char *lst_arg)
 {
-	swap(a, 0);
-	swap(b, 0);
-	ft_printf("ss\n");
-	return (1);
+	swap(a, NULL, lst_arg);
+	swap(b, NULL, lst_arg);
+	lst_arg = ft_save("ss", lst_arg);
+	return (lst_arg);
 }
 
 // #include <stdio.h>

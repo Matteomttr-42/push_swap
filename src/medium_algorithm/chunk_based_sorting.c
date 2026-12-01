@@ -6,12 +6,11 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:05:31 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/01 11:36:08 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/01 15:36:12 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
-#include <stdio.h>
 
 static unsigned int	ft_sqrt(unsigned int nb)
 {
@@ -47,16 +46,14 @@ static void	assign_index(t_list *a)
 	}
 }
 
-static size_t	sorting_by_chunk(t_list **a, t_list **b)
+static char	*sorting_by_chunk(t_list **a, t_list **b, char *lst_arg)
 {
-	size_t			count;
 	unsigned int	size;
 	unsigned int	chunk_count;
 	unsigned int	i;
 	unsigned int	pushed;
 
 	i = 0;
-	count = 0;
 	pushed = 0;
 	size = ft_lstsize(*a);
 	chunk_count = ft_sqrt(size);
@@ -65,41 +62,40 @@ static size_t	sorting_by_chunk(t_list **a, t_list **b)
 		if ((*a)->index >= (int)(i * size / chunk_count)
 			&& (*a)->index < (int)((i + 1) * size / chunk_count))
 		{
-			count += push(b, a, 'b');
+			lst_arg = push(b, a, "pb", lst_arg);
 			pushed++;
 		}
 		else
-			count += rotate(a, 'a');
+			lst_arg = rotate(a, "ra", lst_arg);
 		if (pushed == (i + 1) * size / chunk_count)
 			i++;
 	}
-	return (count);
+	return (lst_arg);
 }
 
-size_t	chunk_based_sorting(t_list **a, t_list **b)
+char	*chunk_based_sorting(t_list **a, t_list **b, char *lst_arg)
 {
-	size_t	count;
 	int		more;
 	int		more_tmp;
 
 	assign_index(*a);
-	count = sorting_by_chunk(a, b);
+	lst_arg = sorting_by_chunk(a, b, lst_arg);
 	while (*b)
 	{
 		more = take_more(*b);
 		more_tmp = more;
 		while (more > 0)
 		{
-			count += rotate(b, 'b');
+			lst_arg = rotate(b, "rb", lst_arg);
 			more--;
 		}
 		while (more < 0)
 		{
 			more += ft_lstsize(*b);
-			count += reverse_rotate(b, 'b');
+			lst_arg = reverse_rotate(b, "rrb", lst_arg);
 			more++;
 		}
-		count += push(a, b, 'a');
+		lst_arg = push(a, b, "pa", lst_arg);
 	}
-	return (count);
+	return (lst_arg);
 }

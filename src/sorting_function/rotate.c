@@ -6,12 +6,12 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:38:25 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/01 11:37:04 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/01 15:28:17 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
 
-int	rotate(t_list **lst, char lst_char)
+char	*rotate(t_list **lst, char *lst_char, char *lst_arg)
 {
 	t_list	*tmp;
 
@@ -22,19 +22,19 @@ int	rotate(t_list **lst, char lst_char)
 	*lst = (*lst)->next;
 	tmp->next->next = NULL;
 	if (lst_char)
-		ft_printf("r%c\n", lst_char);
-	return (1);
+		lst_arg = ft_save(lst_char, lst_arg);
+	return (lst_arg);
 }
 
-int	dual_rotate(t_list **a, t_list **b)
+char	*dual_rotate(t_list **a, t_list **b, char *lst_arg)
 {
-	rotate(a, 0);
-	rotate(b, 0);
-	ft_printf("rr\n");
-	return (1);
+	rotate(a, NULL, lst_arg);
+	rotate(b, NULL, lst_arg);
+	lst_arg = ft_save("rr", lst_arg);
+	return (lst_arg);
 }
 
-int	reverse_rotate(t_list **lst, char lst_char)
+char	*reverse_rotate(t_list **lst, char *lst_char, char *lst_arg)
 {
 	t_list	*tmp;
 
@@ -45,16 +45,16 @@ int	reverse_rotate(t_list **lst, char lst_char)
 	*lst = tmp->next;
 	tmp->next = NULL;
 	if (lst_char)
-		ft_printf("rr%c\n", lst_char);
-	return (1);
+		lst_arg = ft_save(lst_char, lst_arg);
+	return (lst_arg);
 }
 
-int	dual_reverse_rotate(t_list **a, t_list **b)
+char	*dual_reverse_rotate(t_list **a, t_list **b, char *lst_arg)
 {
-	reverse_rotate(a, 0);
-	reverse_rotate(b, 0);
-	ft_printf("rrr\n");
-	return (1);
+	reverse_rotate(a, NULL, lst_arg);
+	reverse_rotate(b, NULL, lst_arg);
+	lst_arg = ft_save("rrr", lst_arg);
+	return (lst_arg);
 }
 
 // #include <stdio.h>

@@ -14,10 +14,10 @@ SRC_DIR= src
 OBJ_DIR= obj
 
 # List of src files
-SRCS=	$(SRC_DIR)/ft_printf.c \
+SRCS=$(SRC_DIR)/ft_dprintf.c \
 
 # List of obj files
-OBJS=	$(OBJ_DIR)/ft_printf.o \
+OBJS=$(OBJ_DIR)/ft_dprintf.o \
 
 # Compile everything
 all: $(NAME)

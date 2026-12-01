@@ -1,2 +1,5 @@
 a.out
 *.o
+**/libft.a
+**/libftprintf.a
+push_swap
