@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:44:03 by mamatter          #+#    #+#             */
-/*   Updated: 2026/11/30 18:46:34 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:17:50 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static int	ft_isdigit_prenium(char *tab)
 
 bool	bench_search(char **argv, int *i)
 {
-	if (ft_strcmp(argv[*i], "--bench"))
+	if (!ft_strcmp(argv[*i], "--bench"))
 	{
 		*i += 1;
 		return (true);
@@ -42,8 +42,6 @@ static char	*fill_tab(int argc, char **argv, int i, bool *bench_flag)
 	char	*tmp;
 	char	*tab;
 
-	tmp = NULL;
-	tab = NULL;
 	if (argc != 2 + i)
 	{
 		while (argv[i])
@@ -79,6 +77,11 @@ t_list	*get_tab(int argc, char **argv, char **flag, bool *bench_flag)
 		i++;
 	}
 	tab = fill_tab(argc, argv, i, bench_flag);
+	if (!tab)
+	{
+		ft_printf("Error\n");
+		return (NULL);
+	}
 	if (ft_isdigit_prenium(tab))
 	{
 		free(tab);

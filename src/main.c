@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 09:47:02 by mamatter          #+#    #+#             */
-/*   Updated: 2026/11/30 18:11:05 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:01:45 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,24 +15,30 @@
 int	main(int argc, char **argv)
 {
 	char	*flag;
-	t_list	*stack_a;
-	t_list	*stack_b;
+	t_list	*sk_a;
+	t_list	*sk_b;
 	bool	bench_flag;
 
 	if (argc < 2)
 		return (1);
 	flag = NULL;
 	bench_flag = false;
-	stack_a = get_tab(argc, argv, &flag, &bench_flag);
-	if (!stack_a)
+	sk_a = get_tab(argc, argv, &flag, &bench_flag);
+	if (!sk_a)
 		return (1);
-	redirect(flag, &stack_a, &stack_b);
-	while (stack_a)
+	sk_b = malloc(ft_lstsize(sk_a) * sizeof(t_list));
+	if (!sk_b)
 	{
-		ft_printf("%d\n", stack_a->content);
-		stack_b = stack_a;
-		stack_a = stack_a->next;
-		free(stack_b);
+		ft_printf("Error\n");
+		return (1);
+	}
+	redirect(flag, &sk_a, &sk_b);
+	while (sk_a)
+	{
+		ft_printf("%d, ", sk_a->content);
+		sk_b = sk_a;
+		sk_a = sk_a->next;
+		free(sk_b);
 	}
 	return (0);
 }

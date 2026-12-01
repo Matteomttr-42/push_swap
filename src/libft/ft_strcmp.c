@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 17:43:37 by mamatter          #+#    #+#             */
-/*   Updated: 2026/11/30 16:43:57 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/01 10:44:47 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,12 @@ int	ft_strcmp(const char *s1, const char *s2)
 	unsigned char	*str2;
 
 	i = 0;
+	if (!s1 || !s2)
+		return (1);
 	str1 = (unsigned char *)s1;
 	str2 = (unsigned char *)s2;
+	if (!str1 && !str2)
+		return (1);
 	while (str1[i] && str2[i])
 	{
 		if (str1[i] != str2[i])

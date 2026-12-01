@@ -6,12 +6,12 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:38:25 by qumessen          #+#    #+#             */
-/*   Updated: 2026/11/19 17:57:56 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:37:04 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
 
-int	rotate(t_list **lst)
+int	rotate(t_list **lst, char lst_char)
 {
 	t_list	*tmp;
 
@@ -21,17 +21,20 @@ int	rotate(t_list **lst)
 	tmp->next = *lst;
 	*lst = (*lst)->next;
 	tmp->next->next = NULL;
+	if (lst_char)
+		ft_printf("r%c\n", lst_char);
 	return (1);
 }
 
 int	dual_rotate(t_list **a, t_list **b)
 {
-	rotate(a);
-	rotate(b);
+	rotate(a, 0);
+	rotate(b, 0);
+	ft_printf("rr\n");
 	return (1);
 }
 
-int	reverse_rotate(t_list **lst)
+int	reverse_rotate(t_list **lst, char lst_char)
 {
 	t_list	*tmp;
 
@@ -41,13 +44,16 @@ int	reverse_rotate(t_list **lst)
 	tmp->next->next = *lst;
 	*lst = tmp->next;
 	tmp->next = NULL;
+	if (lst_char)
+		ft_printf("rr%c\n", lst_char);
 	return (1);
 }
 
 int	dual_reverse_rotate(t_list **a, t_list **b)
 {
-	reverse_rotate(a);
-	reverse_rotate(b);
+	reverse_rotate(a, 0);
+	reverse_rotate(b, 0);
+	ft_printf("rrr\n");
 	return (1);
 }
 

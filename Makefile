@@ -1,7 +1,7 @@
 NAME= push_swap
 
 CC= cc
-CFLAGS= -Wall -Werror -Wextra
+CFLAGS= -Wall -Werror -Wextra -g
 
 SRC_DIR= src
 
@@ -20,6 +20,8 @@ SRCS= $(SRC_DIR)/main.c \
 		$(SRC_DIR)/helpfull_function/print_lst.c \
 		$(SRC_DIR)/helpfull_function/take_less.c \
 		$(SRC_DIR)/helpfull_function/take_more.c \
+
+#		$(SRC_DIR)/complex_algorithm/radix_sort_adaptation.c \
 		
 OBJS = $(SRCS:%.c=%.o)
 

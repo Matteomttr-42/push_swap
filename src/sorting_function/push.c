@@ -6,12 +6,12 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 14:06:25 by qumessen          #+#    #+#             */
-/*   Updated: 2026/11/19 17:57:43 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:24:06 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
 
-int	push(t_list **add, t_list **taken)
+int	push(t_list **add, t_list **taken, char lst)
 {
 	t_list	*tmp;
 
@@ -21,6 +21,7 @@ int	push(t_list **add, t_list **taken)
 	*taken = (*taken)->next;
 	tmp->next = *add;
 	*add = tmp;
+	ft_printf("p%c\n", lst);
 	return (1);
 }
 

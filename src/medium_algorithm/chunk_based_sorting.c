@@ -6,14 +6,14 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:05:31 by qumessen          #+#    #+#             */
-/*   Updated: 2026/11/30 18:43:35 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:36:08 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 #include <stdio.h>
 
-unsigned int	ft_sqrt(unsigned int nb)
+static unsigned int	ft_sqrt(unsigned int nb)
 {
 	unsigned int	i;
 
@@ -27,7 +27,7 @@ unsigned int	ft_sqrt(unsigned int nb)
 	return (i - 1);
 }
 
-void	assign_index(t_list *a)
+static void	assign_index(t_list *a)
 {
 	t_list	*current;
 	t_list	*tmp;
@@ -46,7 +46,8 @@ void	assign_index(t_list *a)
 		current = current->next;
 	}
 }
-size_t	sorting_by_chunk(t_list **a, t_list **b)
+
+static size_t	sorting_by_chunk(t_list **a, t_list **b)
 {
 	size_t			count;
 	unsigned int	size;
@@ -64,11 +65,11 @@ size_t	sorting_by_chunk(t_list **a, t_list **b)
 		if ((*a)->index >= (int)(i * size / chunk_count)
 			&& (*a)->index < (int)((i + 1) * size / chunk_count))
 		{
-			count += push(b, a);
+			count += push(b, a, 'b');
 			pushed++;
 		}
 		else
-			count += rotate(a);
+			count += rotate(a, 'a');
 		if (pushed == (i + 1) * size / chunk_count)
 			i++;
 	}
@@ -82,23 +83,23 @@ size_t	chunk_based_sorting(t_list **a, t_list **b)
 	int		more_tmp;
 
 	assign_index(*a);
-	count =	sorting_by_chunk(a, b);
+	count = sorting_by_chunk(a, b);
 	while (*b)
 	{
 		more = take_more(*b);
 		more_tmp = more;
 		while (more > 0)
 		{
-			count += rotate(b);
+			count += rotate(b, 'b');
 			more--;
 		}
 		while (more < 0)
 		{
 			more += ft_lstsize(*b);
-			count += reverse_rotate(b);
+			count += reverse_rotate(b, 'b');
 			more++;
 		}
-		count += push(a, b);
+		count += push(a, b, 'a');
 	}
 	return (count);
 }
