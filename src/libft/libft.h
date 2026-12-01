@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 11:06:08 by mamatter          #+#    #+#             */
-/*   Updated: 2026/11/04 17:54:27 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:23:32 by qumessen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@
 /* Structure of the linked list t_list */
 typedef struct s_list
 {
-	struct s_list	*previous;
 	int				index;
 	int				content;
 	struct s_list	*next;
