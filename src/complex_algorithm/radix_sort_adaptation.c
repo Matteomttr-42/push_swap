@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:05:39 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/01 17:18:00 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:28:26 by qumessen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
@@ -74,12 +74,12 @@ size_t	radix_sort_adaptation(t_list **a, t_list **b)
 		while (ft_rank_have_bit0(*a, bit_index))
 		{
 			if (((*a)->index >> bit_index & 1) == 0)
-				count += push(b, a);
+				count += push(b, a, 'b');
 			else
-				count += rotate(a);
+				count += rotate(a, 'a');
 		}
 		while ((*b)->next)
-			count += push(a, b);
+			count += push(a, b, 'a');
 		bit_index++;
 	}
 	return (count);
