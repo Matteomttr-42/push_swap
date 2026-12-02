@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:38:25 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/02 15:08:54 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:06:43 by qumessen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
@@ -60,7 +60,7 @@ t_count	*dual_reverse_rotate(t_list **a, t_list **b, t_count *lst_arg)
 {
 	reverse_rotate(a, NULL, lst_arg);
 	reverse_rotate(b, NULL, lst_arg);
-	ft_dprintf(1,"rrr\n");
+	ft_dprintf(1, "rrr\n");
 	lst_arg = ft_save("rrr", lst_arg);
 	return (lst_arg);
 }
