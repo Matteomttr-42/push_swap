@@ -6,16 +6,16 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 14:06:32 by qumessen          #+#    #+#             */
-/*   Updated: 2026/11/29 14:07:20 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:59:29 by qumessen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
 
-long int	take_more(t_list *tmp)
+int	take_more(t_list *tmp)
 {
-	long int	i;
-	long int	j;
-	long int	more;
+	int	i;
+	int	j;
+	int	more;
 
 	i = 0;
 	j = 0;
