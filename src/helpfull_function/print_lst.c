@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:58:34 by qumessen          #+#    #+#             */
-/*   Updated: 2026/11/29 13:59:02 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:47:43 by qumessen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
@@ -16,14 +16,13 @@ void	print_lst(t_list *lst)
 {
 	while (1)
 	{
-		printf("[%d]\n", lst->content);
-		lst = lst->next;
-		if (lst->next == NULL)
+		if (lst == NULL)
 		{
-			printf("[%d]\n", lst->content);
 			printf("{NULL}");
 			break ;
 		}
+		printf("[%d]\n", lst->content);
+		lst = lst->next;
 	}
 	printf("\n");
 }
