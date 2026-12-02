@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   redirect.c                                         :+:      :+:    :+:   */
+/*   ft_sort.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 10:09:13 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/01 18:12:08 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:16:16 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,12 +46,11 @@ static char	*adapt_select(t_list **sk_a, t_list **sk_b, float d, char *lst)
 	else if (d >= 0.2 && d < 0.5)
 		lst = chunk_based_sorting(sk_a, sk_b, lst);
 	else if (d >= 0.5)
-		return (NULL);
-	//	lst = radix_sort_adaptation(sk_a, sk_b, lst);
+		lst = radix_sort_adaptation(sk_a, sk_b, lst);
 	return (lst);
 }
 
-char	*redi(char *f, t_list **sk_a, t_list **sk_b, float *d)
+char	*ft_sort(const char *f, t_list **sk_a, t_list **sk_b, float *d)
 {
 	char	*lst_arg;
 
@@ -66,8 +65,7 @@ char	*redi(char *f, t_list **sk_a, t_list **sk_b, float *d)
 	else if (!ft_strcmp(f, "--medium"))
 		lst_arg = chunk_based_sorting(sk_a, sk_b, lst_arg);
 	else if (!ft_strcmp(f, "--complex"))
-		return (NULL);
-		//lst_arg = radix_sort_adaptation(sk_a, sk_b, lst_arg);
+		lst_arg = radix_sort_adaptation(sk_a, sk_b, lst_arg);
 	else
 		lst_arg = adapt_select(&*sk_a, &*sk_b, *d, lst_arg);
 	return (lst_arg);

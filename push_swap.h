@@ -19,7 +19,7 @@
 # include <stdlib.h>
 # include <stdbool.h>
 
-char		*redi(char *f, t_list **sk_a, t_list **sk_b, float *d);
+char		*ft_sort(const char *f, t_list **sk_a, t_list **sk_b, float *d);
 t_list		*get_tab(int argc, char **argv, char **flag, bool *bench_flag);
 char		*swap(t_list **lst, char *lst_char, char *lst_arg);
 char		*dual_swap(t_list **a, t_list **b, char *lst_arg);
@@ -35,7 +35,7 @@ long int	take_less(t_list *tmp);
 long int	take_more(t_list *tmp);
 char		*selection_sort(t_list **lst, t_list **lst2, char *lst_arg);
 char		*chunk_based_sorting(t_list **a, t_list **b, char *lst_arg);
-void		ft_bench(char **lst_arg, char *algo, char *disorder);
-size_t		radix_sort_adaptation(t_list **a, t_list **b);
+void		ft_bench(char **lst_arg, char *flag, float disorder);
+char		*radix_sort_adaptation(t_list **a, t_list **b, char *lst_arg);
 
 #endif

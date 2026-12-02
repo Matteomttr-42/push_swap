@@ -6,13 +6,13 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 09:47:02 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/01 18:27:09 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:37:48 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void	ft_print_op(char *lst_arg, bool flag, float disorder, char *algo)
+static void	ft_print_all(char *lst_arg, bool b_flag, float disorder, char *flag)
 {
 	char	**tmp;
 	int		i;
@@ -29,35 +29,32 @@ static void	ft_print_op(char *lst_arg, bool flag, float disorder, char *algo)
 		ft_dprintf(1, "%s\n", tmp[i]);
 		i++;
 	}
-	if (flag)
-		ft_bench(tmp, algo, ft_itoa(disorder * 1000));
+	if (b_flag)
+		ft_bench(tmp, flag, disorder);
+	i = 0;
+	while (tmp[i])
+		free(tmp[i++]);
 	free(tmp);
 	return ;
 }
 
-static void	get_op(int argc, char **argv, t_list **sk_a, t_list **sk_b)
+static void	swapper(int argc, char **argv, t_list **sk_a, t_list **sk_b)
 {
 	char	*flag;
-	bool	bench_flag;
 	char	*algo;
 	char	*lst_arg;
+	bool	bench_flag;
 	float	disorder;
 
 	flag = NULL;
-	bench_flag = false;
 	algo = NULL;
 	lst_arg = NULL;
+	bench_flag = false;
 	*sk_a = get_tab(argc, argv, &flag, &bench_flag);
 	if (!*sk_a)
 		return ;
-	*sk_b = malloc(ft_lstsize(*sk_a) * sizeof(t_list));
-	if (!*sk_b)
-	{
-		ft_dprintf(1, "Error\n");
-		return ;
-	}
-	lst_arg = redi(flag, sk_a, sk_b, &disorder);
-	ft_print_op(lst_arg, bench_flag, disorder, flag);
+	lst_arg = ft_sort(flag, sk_a, sk_b, &disorder);
+	ft_print_all(lst_arg, bench_flag, disorder, flag);
 	free(lst_arg);
 	return ;
 }
@@ -69,7 +66,7 @@ int	main(int argc, char **argv)
 
 	if (argc < 2)
 		return (1);
-	get_op(argc, argv, &sk_a, &sk_b);
+	swapper(argc, argv, &sk_a, &sk_b);
 	while (sk_a)
 	{
 		ft_dprintf(1, "%d, ", sk_a->content);

@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:44:03 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/01 15:50:23 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:03:31 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,23 @@ static int	ft_isdigit_prenium(char *tab)
 	return (0);
 }
 
-bool	bench_search(char **argv, int *i)
+static bool	flag_search(char **argv, int *i, char **flag)
 {
+	if (!ft_strcmp(argv[*i], "--simple"))
+	{
+		*i += 1;
+		*flag = argv[*i];
+	}
+	else if (!ft_strcmp(argv[*i], "--medium"))
+	{
+		*i += 1;
+		*flag = argv[*i];
+	}
+	else if (!ft_strcmp(argv[*i], "--complex"))
+	{
+		*i += 1;
+		*flag = argv[*i];
+	}
 	if (!ft_strcmp(argv[*i], "--bench"))
 	{
 		*i += 1;
@@ -37,16 +52,20 @@ bool	bench_search(char **argv, int *i)
 	return (false);
 }
 
-static char	*fill_tab(int argc, char **argv, int i, bool *bench_flag)
+static char	*fill_tab(int argc, char **argv, char **flag, bool *bench_flag)
 {
 	char	*tmp;
 	char	*tab;
+	int		i;
 
+	i = 1;
+	tab = NULL;
+	tmp = NULL;
+	*bench_flag = flag_search(argv, &i, flag);
 	if (argc != 2 + i)
 	{
 		while (argv[i])
 		{
-			*bench_flag = bench_search(argv, &i);
 			tmp = ft_strjoin(tab, argv[i]);
 			free(tab);
 			tab = tmp;
@@ -57,38 +76,55 @@ static char	*fill_tab(int argc, char **argv, int i, bool *bench_flag)
 		}
 	}
 	else
-	{
 		tab = argv[i];
-		*bench_flag = bench_search(argv, &i);
-	}
 	return (tab);
+}
+
+static bool	is_double(t_list *new_stack)
+{
+	t_list	*cmp;
+	t_list	*tmp;
+	int		i;
+
+	tmp = new_stack;
+	cmp = new_stack;
+	while (new_stack)
+	{
+		i = 0;
+		while (cmp)
+		{
+			if (cmp->content == new_stack->content)
+				i++;
+			cmp = cmp->next;
+		}
+		if (i >= 2)
+			return (true);
+		cmp = tmp;
+		new_stack = new_stack->next;
+	}
+	return (false);
 }
 
 t_list	*get_tab(int argc, char **argv, char **flag, bool *bench_flag)
 {
 	t_list	*new_stack;
-	int		i;
 	char	*tab;
 
-	i = 1;
-	if (argv[i][0] == '-' && argv[i][1] == '-')
+	tab = fill_tab(argc, argv, flag, bench_flag);
+	if (!tab || ft_isdigit_prenium(tab))
 	{
-		*flag = argv[1];
-		i++;
-	}
-	tab = fill_tab(argc, argv, i, bench_flag);
-	if (!tab)
-	{
-		ft_dprintf(1, "Error\n");
-		return (NULL);
-	}
-	if (ft_isdigit_prenium(tab))
-	{
-		free(tab);
+		if (tab)
+			free(tab);
 		ft_dprintf(1, "Error\n");
 		return (NULL);
 	}
 	new_stack = ft_lstsplit(tab, ' ');
+	if (is_double(new_stack))
+	{
+		free(new_stack);
+		ft_dprintf(1, "Error\n");
+		return (NULL);
+	}
 	free(tab);
 	return (new_stack);
 }

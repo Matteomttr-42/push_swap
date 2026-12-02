@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:05:39 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/01 18:28:26 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:53:54 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
@@ -54,17 +54,17 @@ int	ft_rank_have_bit0(t_list *a, unsigned int bit_index)
 	while (tmp)
 	{
 		if ((tmp->index >> bit_index & 1) == 0)
-			return(1);
+			return (1);
 		tmp = tmp->next;
 	}
 	return (0);
 }
 
-size_t	radix_sort_adaptation(t_list **a, t_list **b)
+char	*radix_sort_adaptation(t_list **a, t_list **b, char *lst_arg)
 {
 	const unsigned int	bit_index_max = ft_bit_index_max(*a);
-	unsigned int	bit_index;
-	size_t	count;
+	unsigned int		bit_index;
+	size_t				count;
 
 	count = 0;
 	bit_index = 0;
@@ -74,15 +74,15 @@ size_t	radix_sort_adaptation(t_list **a, t_list **b)
 		while (ft_rank_have_bit0(*a, bit_index))
 		{
 			if (((*a)->index >> bit_index & 1) == 0)
-				count += push(b, a, 'b');
+				lst_arg = push(b, a, "pb", lst_arg);
 			else
-				count += rotate(a, 'a');
+				lst_arg = rotate(a, "ra", lst_arg);
 		}
 		while ((*b)->next)
-			count += push(a, b, 'a');
+			lst_arg = push(a, b, "pa", lst_arg);
 		bit_index++;
 	}
-	return (count);
+	return (lst_arg);
 }
 
 // #include <stdio.h>

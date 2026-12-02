@@ -10,7 +10,7 @@ PRINTF=$(SRC_DIR)/libft/printf/libftprintf.a
 
 SRCS= \
 		$(SRC_DIR)/main.c \
-		$(SRC_DIR)/redirect.c \
+		$(SRC_DIR)/ft_sort.c \
 		$(SRC_DIR)/sorting_function/push.c \
 		$(SRC_DIR)/sorting_function/rotate.c \
 		$(SRC_DIR)/sorting_function/swap.c \
@@ -23,8 +23,7 @@ SRCS= \
 		$(SRC_DIR)/helpfull_function/take_more.c \
 		$(SRC_DIR)/sorting_function/ft_save.c \
 		$(SRC_DIR)/bench_mode/bench.c \
-		
-#		$(SRC_DIR)/complex_algorithm/radix_sort_adaptation.c \
+		$(SRC_DIR)/complex_algorithm/radix_sort_adaptation.c \
 		
 OBJS = $(SRCS:%.c=%.o)
 
