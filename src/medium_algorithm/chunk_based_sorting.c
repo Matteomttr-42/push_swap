@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:05:31 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/01 15:36:12 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:11:42 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static void	assign_index(t_list *a)
 	}
 }
 
-static char	*sorting_by_chunk(t_list **a, t_list **b, char *lst_arg)
+static t_count	*sorting_by_chunk(t_list **a, t_list **b, t_count *lst_arg)
 {
 	unsigned int	size;
 	unsigned int	chunk_count;
@@ -73,7 +73,7 @@ static char	*sorting_by_chunk(t_list **a, t_list **b, char *lst_arg)
 	return (lst_arg);
 }
 
-char	*chunk_based_sorting(t_list **a, t_list **b, char *lst_arg)
+t_count	*chunk_based_sorting(t_list **a, t_list **b, t_count *lst_arg)
 {
 	int		more;
 	int		more_tmp;

@@ -6,12 +6,13 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:53:21 by qumessen          #+#    #+#             */
-/*   Updated: 2026/11/29 13:53:43 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:39:08 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
 
-// trouve la plus petite valeur de la liste, renvoie sont index (en negatif si elle se trouve a plus de la moitier de la liste complete)
+// trouve la plus petite valeur de la liste, renvoie sont index 
+// (en negatif si elle se trouve a plus de la moitier de la liste complete)
 long int	take_less(t_list *tmp)
 {
 	long int	i;

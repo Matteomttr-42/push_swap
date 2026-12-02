@@ -6,22 +6,35 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:23:28 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/01 15:26:23 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:35:55 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-char	*ft_save(char *lst_char, char *lst_arg)
+t_count	*ft_save(char *lst_char, t_count *lst_arg)
 {
-	char	*tmp;
-
-	tmp = ft_strjoin(lst_arg, lst_char);
-	if (lst_arg)
-		free(lst_arg);
-	lst_arg = tmp;
-	tmp = ft_strjoin(lst_arg, " ");
-	free(lst_arg);
-	lst_arg = tmp;
+	if (!ft_strcmp(lst_char, "sa"))
+		lst_arg->sa++;
+	if (!ft_strcmp(lst_char, "sb"))
+		lst_arg->sb++;
+	if (!ft_strcmp(lst_char, "ss"))
+		lst_arg->ss++;
+	if (!ft_strcmp(lst_char, "pa"))
+		lst_arg->pa++;
+	if (!ft_strcmp(lst_char, "pb"))
+		lst_arg->pb++;
+	if (!ft_strcmp(lst_char, "ra"))
+		lst_arg->ra++;
+	if (!ft_strcmp(lst_char, "rb"))
+		lst_arg->rb++;
+	if (!ft_strcmp(lst_char, "rr"))
+		lst_arg->rr++;
+	if (!ft_strcmp(lst_char, "rra"))
+		lst_arg->rra++;
+	if (!ft_strcmp(lst_char, "rrb"))
+		lst_arg->rrb++;
+	if (!ft_strcmp(lst_char, "rrr"))
+		lst_arg->rrr++;
 	return (lst_arg);
 }

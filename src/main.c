@@ -6,15 +6,14 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 09:47:02 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/02 13:59:31 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:38:47 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void	ft_print_all(char *lst_arg, bool b_flag, float disorder, char *flag)
+static void	ft_print_all(t_count *lst_arg, bool b_flag, float disorder, char *f)
 {
-	char	**tmp;
 	int		i;
 
 	i = 0;
@@ -23,18 +22,9 @@ static void	ft_print_all(char *lst_arg, bool b_flag, float disorder, char *flag)
 		ft_dprintf(1, "Error\n");
 		return ;
 	}
-	tmp = ft_split(lst_arg, ' ');
-	while (tmp[i])
-	{
-		ft_dprintf(1, "%s\n", tmp[i]);
-		i++;
-	}
 	if (b_flag)
-		ft_bench(tmp, flag, disorder);
+		ft_bench(lst_arg, f, disorder);
 	i = 0;
-	while (tmp[i])
-		free(tmp[i++]);
-	free(tmp);
 	return ;
 }
 
@@ -42,7 +32,7 @@ static void	swapper(int argc, char **argv, t_list **sk_a, t_list **sk_b)
 {
 	char	*flag;
 	char	*algo;
-	char	*lst_arg;
+	t_count	*lst_arg;
 	bool	bench_flag;
 	float	disorder;
 

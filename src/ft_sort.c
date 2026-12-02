@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 10:09:13 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/02 12:16:16 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:38:22 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static float	compute_disorder(t_list *sk_a)
 	return (mistakes / total_pairs);
 }
 
-static char	*adapt_select(t_list **sk_a, t_list **sk_b, float d, char *lst)
+static t_count	*adapt(t_list **sk_a, t_list **sk_b, float d, t_count *lst)
 {
 	if (d < 0.2)
 		lst = selection_sort(sk_a, sk_b, lst);
@@ -50,11 +50,11 @@ static char	*adapt_select(t_list **sk_a, t_list **sk_b, float d, char *lst)
 	return (lst);
 }
 
-char	*ft_sort(const char *f, t_list **sk_a, t_list **sk_b, float *d)
+t_count	*ft_sort(const char *f, t_list **sk_a, t_list **sk_b, float *d)
 {
-	char	*lst_arg;
+	t_count	*lst_arg;
 
-	lst_arg = NULL;
+	lst_arg = ft_calloc(sizeof(t_count), 1);
 	*d = compute_disorder(*sk_a);
 	if (*d == 0.0)
 		ft_dprintf(1, "Error: the list is already sorted.\n");
@@ -67,6 +67,6 @@ char	*ft_sort(const char *f, t_list **sk_a, t_list **sk_b, float *d)
 	else if (!ft_strcmp(f, "--complex"))
 		lst_arg = radix_sort_adaptation(sk_a, sk_b, lst_arg);
 	else
-		lst_arg = adapt_select(&*sk_a, &*sk_b, *d, lst_arg);
+		lst_arg = adapt(&*sk_a, &*sk_b, *d, lst_arg);
 	return (lst_arg);
 }

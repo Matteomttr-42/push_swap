@@ -6,36 +6,17 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:39:02 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/02 12:25:18 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:29:54 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-static int	size_lst(char **lst_arg)
+static int	size_lst(t_count *lst_arg)
 {
-	int	i;
-
-	i = 0;
-	while (lst_arg[i])
-		i++;
-	return (i);
-}
-
-static int	count_select(char **lst_arg, char *search)
-{
-	int	i;
-	int	j;
-
-	i = 0;
-	j = 0;
-	while (lst_arg[i])
-	{
-		if (!ft_strcmp(lst_arg[i], search))
-			j++;
-		i++;
-	}
-	return (j);
+	return (lst_arg->sa + lst_arg->sb + lst_arg->ss + lst_arg->pa
+		+ lst_arg->pb + lst_arg->ra + lst_arg->rb + lst_arg->rr + lst_arg->rra
+		+ lst_arg->rrb + lst_arg->rrr);
 }
 
 static char	*flag_algo(char	*flag, float disorder)
@@ -61,7 +42,7 @@ static char	*flag_algo(char	*flag, float disorder)
 	return (NULL);
 }
 
-void	ft_bench(char **lst_arg, char *flag, float disorder)
+void	ft_bench(t_count *lst_arg, char *flag, float disorder)
 {
 	char	*before;
 	char	*after;
@@ -72,14 +53,11 @@ void	ft_bench(char **lst_arg, char *flag, float disorder)
 	ft_dprintf(2, "[bench] disorder: %s.%s%%\n", before, after);
 	ft_dprintf(2, "[bench] strategy: %s\n", flag_algo(flag, disorder));
 	ft_dprintf(2, "[bench] total_ops: %d\n", size_lst(lst_arg));
-	ft_dprintf(2, "[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
-		count_select(lst_arg, "sa"), count_select(lst_arg, "sb"),
-		count_select(lst_arg, "ss"), count_select(lst_arg, "pa"),
-		count_select(lst_arg, "pb"));
+	ft_dprintf(2, "[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n", lst_arg->sa,
+		lst_arg->sb, lst_arg->ss, lst_arg->pa, lst_arg->pb);
 	ft_dprintf(2, "[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",
-		count_select(lst_arg, "ra"), count_select(lst_arg, "rb"),
-		count_select(lst_arg, "rr"), count_select(lst_arg, "rra"),
-		count_select(lst_arg, "rrb"), count_select(lst_arg, "rrr"));
+		lst_arg->ra, lst_arg->rb, lst_arg->rr, lst_arg->rra, lst_arg->rrb,
+		lst_arg->rrr);
 	free(before);
 	free(after);
 	return ;

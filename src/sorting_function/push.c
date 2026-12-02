@@ -6,12 +6,12 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 14:06:25 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/01 15:27:05 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:25:37 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
 
-char	*push(t_list **add, t_list **taken, char *lst_char, char *lst_arg)
+t_count	*push(t_list **add, t_list **taken, char *lst_char, t_count *lst_arg)
 {
 	t_list	*tmp;
 
@@ -21,6 +21,7 @@ char	*push(t_list **add, t_list **taken, char *lst_char, char *lst_arg)
 	*taken = (*taken)->next;
 	tmp->next = *add;
 	*add = tmp;
+	ft_dprintf(1, "%s\n", lst_char);
 	lst_arg = ft_save(lst_char, lst_arg);
 	return (lst_arg);
 }

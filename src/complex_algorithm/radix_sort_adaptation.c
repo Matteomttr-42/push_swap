@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:05:39 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/02 11:53:54 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:11:56 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
@@ -60,7 +60,7 @@ int	ft_rank_have_bit0(t_list *a, unsigned int bit_index)
 	return (0);
 }
 
-char	*radix_sort_adaptation(t_list **a, t_list **b, char *lst_arg)
+t_count	*radix_sort_adaptation(t_list **a, t_list **b, t_count *lst_arg)
 {
 	const unsigned int	bit_index_max = ft_bit_index_max(*a);
 	unsigned int		bit_index;
