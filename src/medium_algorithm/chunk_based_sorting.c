@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:05:31 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/02 15:11:42 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:05:01 by qumessen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,11 +89,11 @@ t_count	*chunk_based_sorting(t_list **a, t_list **b, t_count *lst_arg)
 			lst_arg = rotate(b, "rb", lst_arg);
 			more--;
 		}
-		while (more < 0)
+		if (more < 0)
 		{
 			more += ft_lstsize(*b);
-			lst_arg = reverse_rotate(b, "rrb", lst_arg);
-			more++;
+			while (more-- > 0)
+				lst_arg = reverse_rotate(b, "rrb", lst_arg);
 		}
 		lst_arg = push(a, b, "pa", lst_arg);
 	}
