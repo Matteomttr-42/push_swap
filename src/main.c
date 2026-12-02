@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 09:47:02 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/02 15:38:47 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:35:24 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,6 @@ int	main(int argc, char **argv)
 	free(sk_b);
 	while (sk_a)
 	{
-		ft_dprintf(1, "%d, ", sk_a->content);
 		sk_b = sk_a;
 		sk_a = sk_a->next;
 		free(sk_b);
