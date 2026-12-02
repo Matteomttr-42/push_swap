@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 09:47:02 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/02 12:37:48 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:59:31 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,9 @@ int	main(int argc, char **argv)
 
 	if (argc < 2)
 		return (1);
+	sk_b = NULL;
 	swapper(argc, argv, &sk_a, &sk_b);
+	free(sk_b);
 	while (sk_a)
 	{
 		ft_dprintf(1, "%d, ", sk_a->content);

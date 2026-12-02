@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:44:03 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/02 12:03:31 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:08:49 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,18 +31,18 @@ static bool	flag_search(char **argv, int *i, char **flag)
 {
 	if (!ft_strcmp(argv[*i], "--simple"))
 	{
-		*i += 1;
 		*flag = argv[*i];
+		*i += 1;
 	}
-	else if (!ft_strcmp(argv[*i], "--medium"))
+	if (!ft_strcmp(argv[*i], "--medium"))
 	{
-		*i += 1;
 		*flag = argv[*i];
+		*i += 1;
 	}
-	else if (!ft_strcmp(argv[*i], "--complex"))
+	if (!ft_strcmp(argv[*i], "--complex"))
 	{
-		*i += 1;
 		*flag = argv[*i];
+		*i += 1;
 	}
 	if (!ft_strcmp(argv[*i], "--bench"))
 	{
