@@ -54,9 +54,9 @@ void	ft_sort(t_count *f, t_list **sk_a, t_list **sk_b, float *d)
 {
 	*d = compute_disorder(*sk_a);
 	if (*d == 0.0)
-		ft_dprintf(1, "Error: the list is already sorted.\n");
+		ft_dprintf(2, "Error: the list is already sorted.\n");
 	else if (*d > 1.0 || *d < 0.0)
-		ft_dprintf(1, "Error: disorder calculation fails\n");
+		ft_dprintf(2, "Error: disorder calculation fails\n");
 	else if (f->simple)
 		selection_sort(sk_a, sk_b, f);
 	else if (f->medium)

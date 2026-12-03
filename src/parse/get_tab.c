@@ -100,14 +100,14 @@ t_list	*get_tab(int argc, char **argv, t_count *flag)
 	{
 		if (tab)
 			free(tab);
-		ft_dprintf(1, "Error\n");
+		ft_dprintf(2, "Error\n");
 		return (NULL);
 	}
 	new_stack = ft_lstsplit(tab, ' ');
 	if (is_double(new_stack))
 	{
 		free(new_stack);
-		ft_dprintf(1, "Error\n");
+		ft_dprintf(2, "Error\n");
 		return (NULL);
 	}
 	free(tab);
