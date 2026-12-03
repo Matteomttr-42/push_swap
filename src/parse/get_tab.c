@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:44:03 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/03 19:18:59 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:24:59 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ static char	*fill_tab(int argc, char **argv)
 	{
 		while (argv[i])
 		{
-			if (!ft_strcmp(argv[i], " "))
+			if (!ft_strcmp(argv[i], " ") || !ft_strcmp(argv[i], ""))
 				return (NULL);
 			tab = is_flag(argv[i], tab);
 			i++;
