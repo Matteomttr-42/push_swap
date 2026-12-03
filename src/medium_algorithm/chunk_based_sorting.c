@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:05:31 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/02 16:05:01 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:44:40 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static void	assign_index(t_list *a)
 	}
 }
 
-static t_count	*sorting_by_chunk(t_list **a, t_list **b, t_count *lst_arg)
+static void	sorting_by_chunk(t_list **a, t_list **b, t_count *lst_arg)
 {
 	unsigned int	size;
 	unsigned int	chunk_count;
@@ -62,40 +62,40 @@ static t_count	*sorting_by_chunk(t_list **a, t_list **b, t_count *lst_arg)
 		if ((*a)->index >= (int)(i * size / chunk_count)
 			&& (*a)->index < (int)((i + 1) * size / chunk_count))
 		{
-			lst_arg = push(b, a, "pb", lst_arg);
+			push(b, a, "pb", lst_arg);
 			pushed++;
 		}
 		else
-			lst_arg = rotate(a, "ra", lst_arg);
+			rotate(a, "ra", lst_arg);
 		if (pushed == (i + 1) * size / chunk_count)
 			i++;
 	}
-	return (lst_arg);
+	return ;
 }
 
-t_count	*chunk_based_sorting(t_list **a, t_list **b, t_count *lst_arg)
+void	chunk_based_sorting(t_list **a, t_list **b, t_count *lst_arg)
 {
 	int		more;
 	int		more_tmp;
 
 	assign_index(*a);
-	lst_arg = sorting_by_chunk(a, b, lst_arg);
+	sorting_by_chunk(a, b, lst_arg);
 	while (*b)
 	{
 		more = take_more(*b);
 		more_tmp = more;
 		while (more > 0)
 		{
-			lst_arg = rotate(b, "rb", lst_arg);
+			rotate(b, "rb", lst_arg);
 			more--;
 		}
 		if (more < 0)
 		{
 			more += ft_lstsize(*b);
 			while (more-- > 0)
-				lst_arg = reverse_rotate(b, "rrb", lst_arg);
+				reverse_rotate(b, "rrb", lst_arg);
 		}
-		lst_arg = push(a, b, "pa", lst_arg);
+		push(a, b, "pa", lst_arg);
 	}
-	return (lst_arg);
+	return ;
 }
