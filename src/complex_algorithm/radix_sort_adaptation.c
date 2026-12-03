@@ -34,7 +34,7 @@ void	assign_index(t_list **a)
 	current = *a;
 	while (current)
 	{
-		current->index = 1;
+		current->index = 0;
 		tmp = *a;
 		while (tmp)
 		{
