@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:44:03 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/03 11:05:40 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:00:39 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,11 @@ static int	ft_isdigit_prenium(char *tab, t_count *flag)
 	j = 0;
 	while (tab[j])
 	{
-		if ((tab[j] != ' ' && !(tab[j] >= '0' && tab[j] <= '9')
-			&& !((tab[j] == '-' || tab[j] == '+')
-				&& (tab[j + 1] >= '0' && tab[j + 1] <= '9')))
+		if (((tab[j] != ' ' || !(tab[j] == ' '
+						&& tab[j + 1] == ' '))
+				&& !(tab[j] >= '0' && tab[j] <= '9')
+				&& !((tab[j] == '-' || tab[j] == '+')
+					&& (tab[j + 1] >= '0' && tab[j + 1] <= '9')))
 			|| ((tab[j] >= '0' && tab[j] <= '9')
 				&& (tab[j + 1] == '-' || tab[j + 1] == '+')
 				&& (tab[j + 2] >= '0' && tab[j + 2] <= '9')))
@@ -29,7 +31,7 @@ static int	ft_isdigit_prenium(char *tab, t_count *flag)
 		j++;
 	}
 	if ((flag->simple && (flag->medium || flag->complex || flag->adaptive))
-		|| (flag->medium && (flag->complex || flag->simple || flag->adaptive)) 
+		|| (flag->medium && (flag->complex || flag->simple || flag->adaptive))
 		|| (flag->complex && (flag->medium || flag->simple || flag->adaptive))
 		|| (flag->adaptive && (flag->medium || flag->simple || flag->complex)))
 		return (1);
