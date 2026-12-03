@@ -37,7 +37,10 @@ static void	swapper(int argc, char **argv, t_list **sk_a, t_list **sk_b)
 	algo = NULL;
 	*sk_a = get_tab(argc, argv, lst_arg);
 	if (!*sk_a)
+	{
+		free(lst_arg);
 		return ;
+	}
 	ft_sort(lst_arg, sk_a, sk_b, &disorder);
 	ft_print_all(lst_arg, disorder);
 	free(lst_arg);

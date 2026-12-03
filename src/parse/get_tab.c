@@ -12,7 +12,7 @@
 
 #include "../../push_swap.h"
 
-static int	ft_isdigit_prenium(char *tab)
+static int	ft_isdigit_prenium(char *tab, t_count *flag)
 {
 	int	j;
 
@@ -24,6 +24,10 @@ static int	ft_isdigit_prenium(char *tab)
 			return (1);
 		j++;
 	}
+	if ((flag->simple && (flag->medium || flag->complex)) || (flag->medium
+		&& (flag->complex || flag->simple)) || (flag->complex && (flag->medium
+		|| flag->simple)))
+		return (1);
 	return (0);
 }
 
@@ -96,11 +100,11 @@ t_list	*get_tab(int argc, char **argv, t_count *flag)
 	char	*tab;
 
 	tab = fill_tab(argc, argv, flag);
-	if (!tab || ft_isdigit_prenium(tab))
+	if (!tab || ft_isdigit_prenium(tab, flag))
 	{
 		if (tab)
 			free(tab);
-		ft_dprintf(2, "Error\n");
+		ft_dprintf(2, "Error: too many flags or non-numeric value in the list.\n");
 		return (NULL);
 	}
 	new_stack = ft_lstsplit(tab, ' ');
