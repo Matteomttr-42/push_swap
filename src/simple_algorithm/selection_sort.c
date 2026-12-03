@@ -6,14 +6,14 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:30:31 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/02 15:27:08 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:39:37 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
 #include <stdio.h>
 #include <stdbool.h>
 
-static t_count	*long_s(t_list **a, t_list **b, long int less, t_count *lst_arg)
+static void	long_s(t_list **a, t_list **b, long int less, t_count *lst_arg)
 {
 	t_list	*tmp;
 
@@ -21,28 +21,28 @@ static t_count	*long_s(t_list **a, t_list **b, long int less, t_count *lst_arg)
 	if (less > 0)
 	{
 		while (less--)
-			lst_arg = rotate(a, "ra", lst_arg);
+			rotate(a, "ra", lst_arg);
 	}
 	else
 	{
 		less = less * -1;
 		while (less--)
-			lst_arg = rotate(a, "ra", lst_arg);
+			rotate(a, "ra", lst_arg);
 	}
-	lst_arg = push(b, a, "pb", lst_arg);
-	return (lst_arg);
+	push(b, a, "pb", lst_arg);
+	return ;
 }
 
-t_count	*selection_sort(t_list **a, t_list **b, t_count *lst_arg)
+void	selection_sort(t_list **a, t_list **b, t_count *lst_arg)
 {
 	t_list	*tmp;
 
 	tmp = *a;
 	while ((*a)->next->next != NULL)
-		lst_arg = long_s(a, b, take_less(*a), lst_arg);
+		long_s(a, b, take_less(*a), lst_arg);
 	if ((*a)->content > (*a)->next->content)
-		lst_arg = swap(a, "sa", lst_arg);
+		swap(a, "sa", lst_arg);
 	while (*b)
-		lst_arg = push(a, b, "pa", lst_arg);
-	return (lst_arg);
+		push(a, b, "pa", lst_arg);
+	return ;
 }

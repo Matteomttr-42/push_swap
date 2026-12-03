@@ -24,6 +24,7 @@ SRCS= \
 		$(SRC_DIR)/sorting_function/ft_save.c \
 		$(SRC_DIR)/bench_mode/bench.c \
 		$(SRC_DIR)/complex_algorithm/radix_sort_adaptation.c \
+		$(SRC_DIR)/parse/get_flag.c \
 		
 OBJS = $(SRCS:%.c=%.o)
 

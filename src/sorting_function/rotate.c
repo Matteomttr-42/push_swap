@@ -6,12 +6,12 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:38:25 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/02 16:06:43 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:44:13 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
 
-t_count	*rotate(t_list **lst, char *lst_char, t_count *lst_arg)
+void	rotate(t_list **lst, char *lst_char, t_count *lst_arg)
 {
 	t_list	*tmp;
 
@@ -23,22 +23,24 @@ t_count	*rotate(t_list **lst, char *lst_char, t_count *lst_arg)
 	tmp->next->next = NULL;
 	if (lst_char)
 	{
-		ft_dprintf(1, "%s\n", lst_char);
-		lst_arg = ft_save(lst_char, lst_arg);
+		if (!lst_arg->count_only)
+			ft_dprintf(1, "%s\n", lst_char);
+		ft_save(lst_char, lst_arg);
 	}
-	return (lst_arg);
+	return ;
 }
 
-t_count	*dual_rotate(t_list **a, t_list **b, t_count *lst_arg)
+void	dual_rotate(t_list **a, t_list **b, t_count *lst_arg)
 {
 	rotate(a, NULL, lst_arg);
 	rotate(b, NULL, lst_arg);
-	ft_dprintf(1, "rr\n");
-	lst_arg = ft_save("rr", lst_arg);
-	return (lst_arg);
+	if (!lst_arg->count_only)
+		ft_dprintf(1, "rr\n");
+	ft_save("rr", lst_arg);
+	return ;
 }
 
-t_count	*reverse_rotate(t_list **lst, char *lst_char, t_count *lst_arg)
+void	reverse_rotate(t_list **lst, char *lst_char, t_count *lst_arg)
 {
 	t_list	*tmp;
 
@@ -50,19 +52,21 @@ t_count	*reverse_rotate(t_list **lst, char *lst_char, t_count *lst_arg)
 	tmp->next = NULL;
 	if (lst_char)
 	{
-		ft_dprintf(1, "%s\n", lst_char);
-		lst_arg = ft_save(lst_char, lst_arg);
+		if (!lst_arg->count_only)
+			ft_dprintf(1, "%s\n", lst_char);
+		ft_save(lst_char, lst_arg);
 	}
-	return (lst_arg);
+	return ;
 }
 
-t_count	*dual_reverse_rotate(t_list **a, t_list **b, t_count *lst_arg)
+void	dual_reverse_rotate(t_list **a, t_list **b, t_count *lst_arg)
 {
 	reverse_rotate(a, NULL, lst_arg);
 	reverse_rotate(b, NULL, lst_arg);
-	ft_dprintf(1, "rrr\n");
-	lst_arg = ft_save("rrr", lst_arg);
-	return (lst_arg);
+	if (!lst_arg->count_only)
+		ft_dprintf(1, "rrr\n");
+	ft_save("rrr", lst_arg);
+	return ;
 }
 
 // #include <stdio.h>

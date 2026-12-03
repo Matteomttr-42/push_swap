@@ -6,24 +6,25 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 14:06:25 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/02 15:25:37 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:43:59 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
 
-t_count	*push(t_list **add, t_list **taken, char *lst_char, t_count *lst_arg)
+void	push(t_list **add, t_list **taken, char *lst_char, t_count *lst_arg)
 {
 	t_list	*tmp;
 
 	if (!*taken)
-		return (0);
+		return ;
 	tmp = *taken;
 	*taken = (*taken)->next;
 	tmp->next = *add;
 	*add = tmp;
-	ft_dprintf(1, "%s\n", lst_char);
-	lst_arg = ft_save(lst_char, lst_arg);
-	return (lst_arg);
+	if (!lst_arg->count_only)
+		ft_dprintf(1, "%s\n", lst_char);
+	ft_save(lst_char, lst_arg);
+	return ;
 }
 
 // #include <stdio.h>

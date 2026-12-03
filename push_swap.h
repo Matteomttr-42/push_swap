@@ -32,26 +32,33 @@ typedef struct s_count
 	int		rra;
 	int		rrb;
 	int		rrr;
+	int		simple;
+	int		medium;
+	int		complex;
+	int		bench;
+	int		count_only;
 }			t_count;
 
-t_count		*ft_sort(const char *f, t_list **sk_a, t_list **sk_b, float *d);
-t_list		*get_tab(int argc, char **argv, char **flag, bool *bench_flag);
-t_count		*swap(t_list **lst, char *lst_char, t_count *lst_arg);
-t_count		*dual_swap(t_list **a, t_list **b, t_count *lst_arg);
-t_count		*push(t_list **add, t_list **taken, char *lst_char,
+void		ft_sort(t_count *f, t_list **sk_a, t_list **sk_b, float *d);
+t_list		*get_tab(int argc, char **argv, t_count *flag);
+void		swap(t_list **lst, char *lst_char, t_count *lst_arg);
+void		dual_swap(t_list **a, t_list **b, t_count *lst_arg);
+void		push(t_list **add, t_list **taken, char *lst_char,
 				t_count *lst_arg);
-t_count		*rotate(t_list **lst, char *lst_char, t_count *lst_arg);
-t_count		*dual_rotate(t_list **a, t_list **b, t_count *lst_arg);
-t_count		*reverse_rotate(t_list **lst, char *lst_char, t_count *lst_arg);
-t_count		*dual_reverse_rotate(t_list **a, t_list **b, t_count *lst_arg);
-t_count		*ft_save(char *lst_char, t_count *lst);
+void		rotate(t_list **lst, char *lst_char, t_count *lst_arg);
+void		dual_rotate(t_list **a, t_list **b, t_count *lst_arg);
+void		reverse_rotate(t_list **lst, char *lst_char, t_count *lst_arg);
+void		dual_reverse_rotate(t_list **a, t_list **b, t_count *lst_arg);
+void		ft_save(char *lst_char, t_count *lst);
 int			lst_is_sort(t_list *lst);
 void		print_lst(t_list *lst);
 long int	take_less(t_list *tmp);
 int			take_more(t_list *tmp);
-t_count		*selection_sort(t_list **lst, t_list **lst2, t_count *lst_arg);
-t_count		*chunk_based_sorting(t_list **a, t_list **b, t_count *lst_arg);
-void		ft_bench(t_count *lst_arg, char *flag, float disorder);
-t_count		*radix_sort_adaptation(t_list **a, t_list **b, t_count *lst_arg);
+void		selection_sort(t_list **lst, t_list **lst2, t_count *lst_arg);
+void		chunk_based_sorting(t_list **a, t_list **b, t_count *lst_arg);
+void		ft_bench(t_count *lst_arg, float disorder);
+void		radix_sort_adaptation(t_list **a, t_list **b, t_count *lst_arg);
+void		flag_search(char **argv, t_count *flag);
+int			size_lst(t_count *lst_arg);
 
 #endif

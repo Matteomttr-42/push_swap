@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:44:03 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/02 14:08:49 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:05:40 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,32 +27,16 @@ static int	ft_isdigit_prenium(char *tab)
 	return (0);
 }
 
-static bool	flag_search(char **argv, int *i, char **flag)
+static int	is_flag(char *str)
 {
-	if (!ft_strcmp(argv[*i], "--simple"))
-	{
-		*flag = argv[*i];
-		*i += 1;
-	}
-	if (!ft_strcmp(argv[*i], "--medium"))
-	{
-		*flag = argv[*i];
-		*i += 1;
-	}
-	if (!ft_strcmp(argv[*i], "--complex"))
-	{
-		*flag = argv[*i];
-		*i += 1;
-	}
-	if (!ft_strcmp(argv[*i], "--bench"))
-	{
-		*i += 1;
-		return (true);
-	}
-	return (false);
+	if (!ft_strcmp(str, "--complex") || !ft_strcmp(str, "--simple")
+		|| !ft_strcmp(str, "--medium") || !ft_strcmp(str, "--bench")
+		|| !ft_strcmp(str, "--count_only"))
+		return (1);
+	return (0);
 }
 
-static char	*fill_tab(int argc, char **argv, char **flag, bool *bench_flag)
+static char	*fill_tab(int argc, char **argv, t_count *flag)
 {
 	char	*tmp;
 	char	*tab;
@@ -61,22 +45,23 @@ static char	*fill_tab(int argc, char **argv, char **flag, bool *bench_flag)
 	i = 1;
 	tab = NULL;
 	tmp = NULL;
-	*bench_flag = flag_search(argv, &i, flag);
-	if (argc != 2 + i)
+	flag_search(argv, flag);
+	if (argc >= 2)
 	{
 		while (argv[i])
 		{
-			tmp = ft_strjoin(tab, argv[i]);
-			free(tab);
-			tab = tmp;
-			tmp = ft_strjoin(tab, " ");
-			free(tab);
-			tab = tmp;
+			if (!is_flag(argv[i]))
+			{
+				tmp = ft_strjoin(tab, argv[i]);
+				free(tab);
+				tab = tmp;
+				tmp = ft_strjoin(tab, " ");
+				free(tab);
+				tab = tmp;
+			}
 			i++;
 		}
 	}
-	else
-		tab = argv[i];
 	return (tab);
 }
 
@@ -105,12 +90,12 @@ static bool	is_double(t_list *new_stack)
 	return (false);
 }
 
-t_list	*get_tab(int argc, char **argv, char **flag, bool *bench_flag)
+t_list	*get_tab(int argc, char **argv, t_count *flag)
 {
 	t_list	*new_stack;
 	char	*tab;
 
-	tab = fill_tab(argc, argv, flag, bench_flag);
+	tab = fill_tab(argc, argv, flag);
 	if (!tab || ft_isdigit_prenium(tab))
 	{
 		if (tab)

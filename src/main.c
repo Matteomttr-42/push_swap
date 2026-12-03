@@ -6,45 +6,40 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 09:47:02 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/02 18:35:24 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:48:46 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void	ft_print_all(t_count *lst_arg, bool b_flag, float disorder, char *f)
+static void	ft_print_all(t_count *lst_arg, float disorder)
 {
 	int		i;
 
 	i = 0;
-	if (!lst_arg)
-	{
-		ft_dprintf(1, "Error\n");
-		return ;
-	}
-	if (b_flag)
-		ft_bench(lst_arg, f, disorder);
+	if (lst_arg->count_only)
+		ft_dprintf(1, "%d\n", size_lst(lst_arg));
+	if (lst_arg->bench)
+		ft_bench(lst_arg, disorder);
 	i = 0;
 	return ;
 }
 
 static void	swapper(int argc, char **argv, t_list **sk_a, t_list **sk_b)
 {
-	char	*flag;
 	char	*algo;
 	t_count	*lst_arg;
-	bool	bench_flag;
 	float	disorder;
 
-	flag = NULL;
+	lst_arg = ft_calloc(sizeof(t_count), 1);
+	if (!lst_arg)
+		return ;
 	algo = NULL;
-	lst_arg = NULL;
-	bench_flag = false;
-	*sk_a = get_tab(argc, argv, &flag, &bench_flag);
+	*sk_a = get_tab(argc, argv, lst_arg);
 	if (!*sk_a)
 		return ;
-	lst_arg = ft_sort(flag, sk_a, sk_b, &disorder);
-	ft_print_all(lst_arg, bench_flag, disorder, flag);
+	ft_sort(lst_arg, sk_a, sk_b, &disorder);
+	ft_print_all(lst_arg, disorder);
 	free(lst_arg);
 	return ;
 }
@@ -61,6 +56,7 @@ int	main(int argc, char **argv)
 	free(sk_b);
 	while (sk_a)
 	{
+		ft_dprintf(1, "%d, ", sk_a->content);
 		sk_b = sk_a;
 		sk_a = sk_a->next;
 		free(sk_b);
