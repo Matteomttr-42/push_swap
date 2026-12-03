@@ -35,6 +35,7 @@ typedef struct s_count
 	int		simple;
 	int		medium;
 	int		complex;
+	int		adaptive;
 	int		bench;
 	int		count_only;
 }			t_count;

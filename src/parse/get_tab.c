@@ -28,9 +28,10 @@ static int	ft_isdigit_prenium(char *tab, t_count *flag)
 			return (1);
 		j++;
 	}
-	if ((flag->simple && (flag->medium || flag->complex)) || (flag->medium
-			&& (flag->complex || flag->simple)) || (flag->complex
-			&& (flag->medium || flag->simple)))
+	if ((flag->simple && (flag->medium || flag->complex || flag->adaptive))
+		|| (flag->medium && (flag->complex || flag->simple || flag->adaptive)) 
+		|| (flag->complex && (flag->medium || flag->simple || flag->adaptive))
+		|| (flag->adaptive && (flag->medium || flag->simple || flag->complex)))
 		return (1);
 	return (0);
 }
@@ -39,7 +40,7 @@ static int	is_flag(char *str)
 {
 	if (!ft_strcmp(str, "--complex") || !ft_strcmp(str, "--simple")
 		|| !ft_strcmp(str, "--medium") || !ft_strcmp(str, "--bench")
-		|| !ft_strcmp(str, "--count_only"))
+		|| !ft_strcmp(str, "--count_only") || !ft_strcmp(str, "--adaptive"))
 		return (1);
 	return (0);
 }
@@ -112,9 +113,11 @@ t_list	*get_tab(int argc, char **argv, t_count *flag)
 		return (NULL);
 	}
 	new_stack = ft_lstsplit(tab, ' ');
-	if (is_double(new_stack))
+	if (is_double(new_stack) || !new_stack)
 	{
-		free(new_stack);
+		if (new_stack)
+			free(new_stack);
+		free(tab);
 		ft_dprintf(2, "Error\n");
 		return (NULL);
 	}

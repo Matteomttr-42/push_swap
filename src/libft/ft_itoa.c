@@ -84,6 +84,11 @@ char	*ft_itoa(int n)
 		ft_strcpy(str, "-2147483648");
 		return (str);
 	}
+	if (n == 0)
+	{
+		ft_strcpy(str, "00");
+		return (str);
+	}
 	str = ft_reelitoa(str, n, &i, len);
 	if (n < 0)
 		str[i - 1] = '-';

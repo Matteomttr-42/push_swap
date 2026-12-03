@@ -33,7 +33,7 @@ typedef struct s_list
 size_t			ft_strlen(const char *s);
 void			ft_bzero(void *s, size_t n);
 char			*ft_strchr(const char *s, int c);
-int				ft_atoi(const char *nptr);
+long			ft_atoi(const char *nptr);
 void			*ft_calloc(size_t nmemb, size_t size);
 char			*ft_strdup(const char *s);
 

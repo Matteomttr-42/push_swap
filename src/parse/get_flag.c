@@ -25,6 +25,8 @@ void	flag_search(char **argv, t_count *flag)
 			flag->medium = true;
 		if (!ft_strcmp(argv[i], "--complex"))
 			flag->complex = true;
+		if (!ft_strcmp(argv[i], "--adaptive"))
+			flag->complex = true;
 		if (!ft_strcmp(argv[i], "--bench"))
 			flag->bench = true;
 		if (!ft_strcmp(argv[i], "--count_only"))

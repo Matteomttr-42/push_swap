@@ -16,11 +16,18 @@ static int	ft_add_word(t_list **lst, char const *s, int start, int len)
 {
 	char	*word;
 	t_list	*node;
+	long	nbr;
 
 	word = ft_substr(s, start, len);
 	if (!word)
 		return (0);
-	node = ft_lstnew(ft_atoi(word));
+	nbr = ft_atoi(word);
+	if (nbr < -2147483648 || nbr > 2147483647)
+	{
+		free(word);
+		return (0);
+	}
+	node = ft_lstnew(nbr);
 	free(word);
 	if (!node)
 		return (0);

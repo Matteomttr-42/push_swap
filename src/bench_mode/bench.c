@@ -30,11 +30,11 @@ static char	*flag_algo(t_count *flag, float disorder)
 	else
 	{
 		if (disorder < 0.2)
-			return ("Simple / O(n**2)");
+			return ("Adaptive / O(n**2)");
 		else if (disorder >= 0.2 && disorder < 0.5)
-			return ("Medium / O(n*sqrt(n))");
+			return ("Adaptive / O(n*sqrt(n))");
 		else if (disorder >= 0.5)
-			return ("Complex / O(n log n)");
+			return ("Adaptive / O(n log n)");
 	}
 	return (NULL);
 }

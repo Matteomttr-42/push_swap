@@ -13,11 +13,11 @@
 #include "libft.h"
 
 /* Converts the start of a string into an `int`. */
-int	ft_atoi(const char *nptr)
+long	ft_atoi(const char *nptr)
 {
-	int	i;
-	int	sign;
-	int	sum;
+	int		i;
+	int		sign;
+	long	sum;
 
 	i = 0;
 	sum = 0;

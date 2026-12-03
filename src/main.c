@@ -12,7 +12,7 @@
 
 #include "../push_swap.h"
 
-static void	ft_print_all(t_count *lst_arg, float disorder)
+static int	ft_print_all(t_count *lst_arg, float disorder)
 {
 	int		i;
 
@@ -22,10 +22,10 @@ static void	ft_print_all(t_count *lst_arg, float disorder)
 	if (lst_arg->bench)
 		ft_bench(lst_arg, disorder);
 	i = 0;
-	return ;
+	return (1);
 }
 
-static void	swapper(int argc, char **argv, t_list **sk_a, t_list **sk_b)
+static int	swapper(int argc, char **argv, t_list **sk_a, t_list **sk_b)
 {
 	char	*algo;
 	t_count	*lst_arg;
@@ -33,18 +33,18 @@ static void	swapper(int argc, char **argv, t_list **sk_a, t_list **sk_b)
 
 	lst_arg = ft_calloc(sizeof(t_count), 1);
 	if (!lst_arg)
-		return ;
+		return (1);
 	algo = NULL;
 	*sk_a = get_tab(argc, argv, lst_arg);
 	if (!*sk_a)
 	{
 		free(lst_arg);
-		return ;
+		return (1);
 	}
 	ft_sort(lst_arg, sk_a, sk_b, &disorder);
 	ft_print_all(lst_arg, disorder);
 	free(lst_arg);
-	return ;
+	return (0);
 }
 
 int	main(int argc, char **argv)
