@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:44:03 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/03 19:00:39 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:18:59 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,7 @@ static int	ft_isdigit_prenium(char *tab, t_count *flag)
 	j = 0;
 	while (tab[j])
 	{
-		if (((tab[j] != ' ' || !(tab[j] == ' '
-						&& tab[j + 1] == ' '))
+		if (((tab[j] != ' ')
 				&& !(tab[j] >= '0' && tab[j] <= '9')
 				&& !((tab[j] == '-' || tab[j] == '+')
 					&& (tab[j + 1] >= '0' && tab[j + 1] <= '9')))
@@ -38,16 +37,29 @@ static int	ft_isdigit_prenium(char *tab, t_count *flag)
 	return (0);
 }
 
-static int	is_flag(char *str)
+static char	*is_flag(char *str, char *tab)
 {
-	if (!ft_strcmp(str, "--complex") || !ft_strcmp(str, "--simple")
-		|| !ft_strcmp(str, "--medium") || !ft_strcmp(str, "--bench")
-		|| !ft_strcmp(str, "--count_only") || !ft_strcmp(str, "--adaptive"))
-		return (1);
-	return (0);
+	char	*tmp;
+
+	if (!ft_strcmp(str, "--complex")
+		|| !ft_strcmp(str, "--simple")
+		|| !ft_strcmp(str, "--medium")
+		|| !ft_strcmp(str, "--bench")
+		|| !ft_strcmp(str, "--count_only")
+		|| !ft_strcmp(str, "--adaptive"))
+		return (tab);
+	{
+		tmp = ft_strjoin(tab, str);
+		free(tab);
+		tab = tmp;
+		tmp = ft_strjoin(tab, " ");
+		free(tab);
+		tab = tmp;
+	}
+	return (tab);
 }
 
-static char	*fill_tab(int argc, char **argv, t_count *flag)
+static char	*fill_tab(int argc, char **argv)
 {
 	char	*tmp;
 	char	*tab;
@@ -56,20 +68,13 @@ static char	*fill_tab(int argc, char **argv, t_count *flag)
 	i = 1;
 	tab = NULL;
 	tmp = NULL;
-	flag_search(argv, flag);
 	if (argc >= 2)
 	{
 		while (argv[i])
 		{
-			if (!is_flag(argv[i]))
-			{
-				tmp = ft_strjoin(tab, argv[i]);
-				free(tab);
-				tab = tmp;
-				tmp = ft_strjoin(tab, " ");
-				free(tab);
-				tab = tmp;
-			}
+			if (!ft_strcmp(argv[i], " "))
+				return (NULL);
+			tab = is_flag(argv[i], tab);
 			i++;
 		}
 	}
@@ -106,7 +111,8 @@ t_list	*get_tab(int argc, char **argv, t_count *flag)
 	t_list	*new_stack;
 	char	*tab;
 
-	tab = fill_tab(argc, argv, flag);
+	flag_search(argv, flag);
+	tab = fill_tab(argc, argv);
 	if (!tab || ft_isdigit_prenium(tab, flag))
 	{
 		if (tab)
