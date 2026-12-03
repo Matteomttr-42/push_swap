@@ -19,14 +19,18 @@ static int	ft_isdigit_prenium(char *tab, t_count *flag)
 	j = 0;
 	while (tab[j])
 	{
-		if (tab[j] != ' ' && !(tab[j] >= '0' && tab[j] <= '9')
-			&& !(tab[j] == '-' && (tab[j + 1] >= '0' && tab[j + 1] <= '9')))
+		if ((tab[j] != ' ' && !(tab[j] >= '0' && tab[j] <= '9')
+			&& !((tab[j] == '-' || tab[j] == '+')
+				&& (tab[j + 1] >= '0' && tab[j + 1] <= '9')))
+			|| ((tab[j] >= '0' && tab[j] <= '9')
+				&& (tab[j + 1] == '-' || tab[j + 1] == '+')
+				&& (tab[j + 2] >= '0' && tab[j + 2] <= '9')))
 			return (1);
 		j++;
 	}
 	if ((flag->simple && (flag->medium || flag->complex)) || (flag->medium
-		&& (flag->complex || flag->simple)) || (flag->complex && (flag->medium
-		|| flag->simple)))
+			&& (flag->complex || flag->simple)) || (flag->complex
+			&& (flag->medium || flag->simple)))
 		return (1);
 	return (0);
 }
@@ -104,7 +108,7 @@ t_list	*get_tab(int argc, char **argv, t_count *flag)
 	{
 		if (tab)
 			free(tab);
-		ft_dprintf(2, "Error: too many flags or non-numeric value in the list.\n");
+		ft_dprintf(2, "Error\n");
 		return (NULL);
 	}
 	new_stack = ft_lstsplit(tab, ' ');
