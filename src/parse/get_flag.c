@@ -27,8 +27,6 @@ void	flag_search(char **argv, t_count *flag)
 			flag->complex = true;
 		if (!ft_strcmp(argv[i], "--bench"))
 			flag->bench = true;
-		if (!ft_strcmp(argv[i], "--bench"))
-			flag->bench = true;
 		if (!ft_strcmp(argv[i], "--count_only"))
 			flag->count_only = true;
 		i++;
