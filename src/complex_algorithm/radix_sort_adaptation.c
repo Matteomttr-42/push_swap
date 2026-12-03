@@ -58,7 +58,7 @@ void	radix_sort_adaptation(t_list **a, t_list **b, t_count *lst_arg)
 	assign_index(a);
 	if (ft_lstsize(*a) == 2 && (*a)->content > (*a)->next->content)
 		rotate(a, "ra", lst_arg);
-	while (bit_index < bit_index_max && ft_lstsize(*a) > 2)
+	while (bit_index < bit_index_max && ft_lstsize(*a) > 1)
 	{
 		size_of_a = ft_lstsize(*a);
 		while (size_of_a--)
