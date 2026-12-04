@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 08:58:02 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/02 16:06:12 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/12/03 18:57:15 by qumessen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ void		dual_reverse_rotate(t_list **a, t_list **b, t_count *lst_arg);
 void		ft_save(char *lst_char, t_count *lst);
 int			lst_is_sort(t_list *lst);
 void		print_lst(t_list *lst);
-long int	take_less(t_list *tmp);
+int			take_less(t_list *tmp);
 int			take_more(t_list *tmp);
 void		selection_sort(t_list **lst, t_list **lst2, t_count *lst_arg);
 void		chunk_based_sorting(t_list **a, t_list **b, t_count *lst_arg);

@@ -3,3 +3,4 @@ a.out
 **/libft.a
 **/libftprintf.a
 push_swap
+compile_commands.json

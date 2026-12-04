@@ -59,7 +59,7 @@ int	main(int argc, char **argv)
 	ft_free(sk_b);
 	while (sk_a)
 	{
-		ft_dprintf(1, "%d, ", sk_a->content);
+		// ft_dprintf(1, "%d, ", sk_a->content);
 		sk_b = sk_a;
 		sk_a = sk_a->next;
 		free(sk_b);

@@ -11,12 +11,12 @@ sorts stack `a` in ascending order (smallest number on top).
 
 The program embeds four strategies, selectable at runtime:
 
-| Flag         | Strategy | Complexity (in number of operations) |
-|--------------|----------|--------------------------------------|
-| `--simple`   | <Selection sort adaptation> | O(n²)       |
-| `--medium`   | <Chunk-based sort>          | O(n√n)      |
-| `--complex`  | <Radix sort (LSD)>          | O(n log n)  |
-| `--adaptive` | Chooses one of the above from the disorder (**default**) | depends on disorder |
+| Flag         | Strategy                                                 | Complexity (in number of operations) |
+| ------------ | -------------------------------------------------------- | ------------------------------------ |
+| `--simple`   | <Selection sort adaptation>                              | O(n²)                                |
+| `--medium`   | <Chunk-based sort>                                       | O(n√n)                               |
+| `--complex`  | <Radix sort (LSD)>                                       | O(n log n)                           |
+| `--adaptive` | Chooses one of the above from the disorder (**default**) | depends on disorder                  |
 
 ## Instructions
 
@@ -95,10 +95,12 @@ Both members reviewed and understand the whole code.
 
 - Subject of the project (push_swap, 42)
 - <Radix sort / chunk sort tutorials
-- Nda cuhn vizualiser
+- Nda-cuhn push_swap Vizualiser
+- Nda-cuhn push_swap Testeur
 
 ### Use of AI
 
 AI was used for: ChatGPT was use for a better comprehension of fonctions, and complexe mathematical expresion
 and proofreading this README.
+Claude was used to help find potential errors in the code
 All AI-generated content was reviewed, tested and is understood by both members.
