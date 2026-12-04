@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:28:26 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/04 17:29:51 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:33:49 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ static char	*get_word(char *str, int len)
 		tmp[j] = str[i + j];
 		j++;
 	}
-	if (!ft_strcmp(tmp, "\0\0"))
+	if (!ft_strcmp(tmp, "\0\0") || !ft_strcmp(tmp, "-\0\0"))
 		ft_strcpy(tmp, "0\0");
 	return (tmp);
 }
