@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:28:26 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/04 11:05:22 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:29:51 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,27 +19,30 @@ static int	len_remove_zero(char *str)
 
 	len = 0;
 	i = 0;
-	while (str[i] == '0')
+	if (str[i] == '-')
+		len++;
+	while (str[i + len] == '0' || str[i] == '+')
 		i++;
 	while (str[i + len])
 		len++;
 	return (len);
 }
 
-static char	*remove_zero(char *str)
+static char	*get_word(char *str, int len)
 {
+	char	*tmp;
 	int		i;
 	int		j;
-	int		len;
-	char	*tmp;
 
 	i = 0;
 	j = 0;
-	len = len_remove_zero(str);
-	if (len == 0)
-		len++;
 	tmp = ft_calloc(sizeof(char), (len + 1));
-	while (str[i] == '0')
+	if (str[i] == '-')
+	{
+		tmp[j] = str[i];
+		j++;
+	}
+	while (str[i + j] == '0' || str[i] == '+')
 		i++;
 	while (str[i + j])
 	{
@@ -48,6 +51,18 @@ static char	*remove_zero(char *str)
 	}
 	if (!ft_strcmp(tmp, "\0\0"))
 		ft_strcpy(tmp, "0\0");
+	return (tmp);
+}
+
+static char	*remove_zero(char *str)
+{
+	int		len;
+	char	*tmp;
+
+	len = len_remove_zero(str);
+	if (len == 0)
+		len++;
+	tmp = get_word(str, len);
 	free(str);
 	return (tmp);
 }
