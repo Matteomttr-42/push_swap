@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:28:26 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/04 11:02:43 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:05:22 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static char	*remove_zero(char *str)
 		tmp[j] = str[i + j];
 		j++;
 	}
-	if (!ft_strcmp(tmp,"\0\0"))
+	if (!ft_strcmp(tmp, "\0\0"))
 		ft_strcpy(tmp, "0\0");
 	free(str);
 	return (tmp);
