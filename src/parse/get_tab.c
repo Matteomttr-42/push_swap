@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:44:03 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/04 10:09:00 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/04 21:03:20 by quentin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,13 +61,11 @@ static char	*is_flag(char *str, char *tab)
 
 static char	*fill_tab(int argc, char **argv)
 {
-	char	*tmp;
 	char	*tab;
 	int		i;
 
 	i = 1;
 	tab = NULL;
-	tmp = NULL;
 	if (argc >= 2)
 	{
 		while (argv[i])

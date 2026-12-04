@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 09:47:02 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/04 10:09:11 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/04 20:59:42 by quentin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,27 +14,21 @@
 
 static int	ft_print_all(t_count *lst_arg, float disorder)
 {
-	int		i;
-
-	i = 0;
 	if (lst_arg->count_only)
 		ft_dprintf(1, "%d\n", size_lst(lst_arg));
 	if (lst_arg->bench)
 		ft_bench(lst_arg, disorder);
-	i = 0;
 	return (1);
 }
 
 static int	swapper(int argc, char **argv, t_list **sk_a, t_list **sk_b)
 {
-	char	*algo;
 	t_count	*lst_arg;
 	float	disorder;
 
 	lst_arg = ft_calloc(sizeof(t_count), 1);
 	if (!lst_arg)
 		return (1);
-	algo = NULL;
 	*sk_a = get_tab(argc, argv, lst_arg);
 	if (!*sk_a)
 	{

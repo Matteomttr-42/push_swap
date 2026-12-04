@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:05:31 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/03 11:44:40 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/04 21:10:28 by quentin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,14 +76,12 @@ static void	sorting_by_chunk(t_list **a, t_list **b, t_count *lst_arg)
 void	chunk_based_sorting(t_list **a, t_list **b, t_count *lst_arg)
 {
 	int		more;
-	int		more_tmp;
 
 	assign_index(*a);
 	sorting_by_chunk(a, b, lst_arg);
 	while (*b)
 	{
 		more = take_more(*b);
-		more_tmp = more;
 		while (more > 0)
 		{
 			rotate(b, "rb", lst_arg);
@@ -92,8 +90,11 @@ void	chunk_based_sorting(t_list **a, t_list **b, t_count *lst_arg)
 		if (more < 0)
 		{
 			more += ft_lstsize(*b);
-			while (more-- > 0)
+			while (more > 0)
+			{
 				reverse_rotate(b, "rrb", lst_arg);
+				more--;
+			}
 		}
 		push(a, b, "pa", lst_arg);
 	}

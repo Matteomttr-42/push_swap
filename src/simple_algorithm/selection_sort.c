@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:30:31 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/03 19:36:21 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/12/04 21:01:20 by quentin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
@@ -15,9 +15,6 @@
 
 static void	long_s(t_list **a, t_list **b, int less, t_count *lst_arg)
 {
-	t_list	*tmp;
-
-	tmp = *a;
 	if (less >= 0)
 	{
 		while (less--)
@@ -35,9 +32,6 @@ static void	long_s(t_list **a, t_list **b, int less, t_count *lst_arg)
 
 void	selection_sort(t_list **a, t_list **b, t_count *lst_arg)
 {
-	t_list	*tmp;
-
-	tmp = *a;
 	while ((*a)->next->next != NULL)
 		long_s(a, b, take_less(*a), lst_arg);
 	if ((*a)->content > (*a)->next->content)
