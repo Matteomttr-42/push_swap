@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:39:02 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/03 11:49:08 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:15:13 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,26 +51,25 @@ static void	nb_op_printer(t_count *lst_arg)
 
 void	ft_bench(t_count *lst_arg, float disorder)
 {
-	char	*before;
-	char	*after;
+	int		value;
+	int		before;
+	int		after;
+	char	*pad_before;
+	char	*pad_after;
 
-	before = ft_itoa(disorder * 100);
-	if (!before)
-	{
-		ft_dprintf(2, "Error: bench calcul.\n");
-		return ;
-	}
-	after = ft_itoa((disorder * 10000) - (ft_atoi(before) * 100));
-	if (!after)
-	{
-		ft_dprintf(2, "Error: bench calcul.\n");
-		return ;
-	}
-	ft_dprintf(2, "[bench] disorder: %s.%s%%\n", before, after);
+	value = (int)(disorder * 10000 + 0.5);
+	before = value / 100;
+	after = value % 100;
+	pad_before = "";
+	if (before < 10)
+		pad_before = "0";
+	pad_after = "";
+	if (after < 10)
+		pad_after = "0";
+	ft_dprintf(2, "[bench] disorder: %s%d.%d%s%%\n", pad_before, before,
+		after, pad_after);
 	ft_dprintf(2, "[bench] strategy: %s\n", flag_algo(lst_arg, disorder));
 	ft_dprintf(2, "[bench] total_ops: %d\n", size_lst(lst_arg));
 	nb_op_printer(lst_arg);
-	free(before);
-	free(after);
 	return ;
 }

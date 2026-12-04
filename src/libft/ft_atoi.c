@@ -6,18 +6,18 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 09:05:32 by mamatter          #+#    #+#             */
-/*   Updated: 2026/11/04 16:23:25 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:29:29 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
 /* Converts the start of a string into an `int`. */
-long	ft_atoi(const char *nptr)
+int	ft_atoi(const char *nptr)
 {
 	int		i;
 	int		sign;
-	long	sum;
+	int		sum;
 
 	i = 0;
 	sum = 0;

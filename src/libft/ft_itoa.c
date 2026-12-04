@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 15:59:22 by mamatter          #+#    #+#             */
-/*   Updated: 2026/11/16 15:43:06 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:45:01 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,11 +82,6 @@ char	*ft_itoa(int n)
 	if (n == -2147483648)
 	{
 		ft_strcpy(str, "-2147483648");
-		return (str);
-	}
-	if (n == 0)
-	{
-		ft_strcpy(str, "00");
 		return (str);
 	}
 	str = ft_reelitoa(str, n, &i, len);

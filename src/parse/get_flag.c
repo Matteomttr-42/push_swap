@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:48:10 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/03 11:03:36 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:54:34 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	flag_search(char **argv, t_count *flag)
 		if (!ft_strcmp(argv[i], "--complex"))
 			flag->complex = true;
 		if (!ft_strcmp(argv[i], "--adaptive"))
-			flag->complex = true;
+			flag->adaptive = true;
 		if (!ft_strcmp(argv[i], "--bench"))
 			flag->bench = true;
 		if (!ft_strcmp(argv[i], "--count_only"))

@@ -35,6 +35,7 @@ SRCS= ft_strlen.c \
 		ft_putptr_fd.c \
 		ft_putunbr_fd.c \
 		ft_strcpy.c \
+		ft_free.c \
 
 # List of objects files
 OBJS= $(SRCS:.c=.o)

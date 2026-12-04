@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:44:03 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/03 19:24:59 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:09:00 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,7 +124,7 @@ t_list	*get_tab(int argc, char **argv, t_count *flag)
 	if (is_double(new_stack) || !new_stack)
 	{
 		if (new_stack)
-			free(new_stack);
+			ft_free(new_stack);
 		free(tab);
 		ft_dprintf(2, "Error\n");
 		return (NULL);
