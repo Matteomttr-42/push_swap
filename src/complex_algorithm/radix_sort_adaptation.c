@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:05:39 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/04 21:04:00 by quentin          ###   ########.fr       */
+/*   Updated: 2026/12/06 04:29:10 by quentin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
@@ -52,10 +52,12 @@ void	radix_sort_adaptation(t_list **a, t_list **b, t_count *lst_arg)
 	unsigned int		bit_index;
 	int					size_of_a;
 
+	if (ft_lstsize(*a) <= 5)
+		selection_sort(a, b, lst_arg);
+	if (ft_lstsize(*a) <= 5)
+		return ;
 	bit_index = 0;
 	assign_index(a);
-	if (ft_lstsize(*a) == 2 && (*a)->content > (*a)->next->content)
-		rotate(a, "ra", lst_arg);
 	while (bit_index < bit_index_max && ft_lstsize(*a) > 1)
 	{
 		size_of_a = ft_lstsize(*a);
