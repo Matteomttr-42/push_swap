@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:39:02 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/04 17:17:32 by qumessen         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:01:15 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,11 +29,11 @@ static char	*flag_algo(t_count *flag, float disorder)
 		return ("Complex / O(n log n)");
 	else
 	{
-		if (disorder < 0.2)
+		if (disorder < 0.2 && disorder > 0.0)
 			return ("Adaptive / O(n**2)");
 		else if (disorder >= 0.2 && disorder < 0.5)
 			return ("Adaptive / O(n*sqrt(n))");
-		else if (disorder >= 0.5)
+		else if (disorder >= 0.5 && disorder <= 1)
 			return ("Adaptive / O(n log n)");
 	}
 	return (NULL);
