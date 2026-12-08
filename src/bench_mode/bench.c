@@ -22,17 +22,17 @@ static int	size_lst(t_count *lst_arg)
 static char	*flag_algo(t_count *flag, float disorder)
 {
 	if (flag->simple)
-		return ("Simple / O(n**2)");
+		return ("Simple / O(n²)");
 	else if (flag->medium)
-		return ("Medium / O(n*sqrt(n))");
+		return ("Medium / O(n√n)");
 	else if (flag->complex)
 		return ("Complex / O(n log n)");
 	else
 	{
 		if (disorder < 0.2 && disorder > 0.0)
-			return ("Adaptive / O(n**2)");
+			return ("Adaptive / O(n²))");
 		else if (disorder >= 0.2 && disorder < 0.5)
-			return ("Adaptive / O(n*sqrt(n))");
+			return ("Adaptive / O(n√n)");
 		else if (disorder >= 0.5 && disorder <= 1)
 			return ("Adaptive / O(n log n)");
 	}
