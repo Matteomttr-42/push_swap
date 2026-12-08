@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:44:03 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/07 18:42:07 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/08 09:26:09 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,6 @@ static char	*is_flag(char *str, char *tab)
 		|| !ft_strcmp(str, "--simple")
 		|| !ft_strcmp(str, "--medium")
 		|| !ft_strcmp(str, "--bench")
-		|| !ft_strcmp(str, "--count_only")
 		|| !ft_strcmp(str, "--adaptive"))
 	{
 		tmp = ft_strjoin(tab, str);

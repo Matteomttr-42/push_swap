@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:05:31 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/06 04:29:03 by quentin          ###   ########.fr       */
+/*   Updated: 2026/12/08 09:21:06 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ void	chunk_based_sorting(t_list **a, t_list **b, t_count *lst_arg)
 	if (ft_lstsize(*a) <= 5)
 		selection_sort(a, b, lst_arg);
 	if (ft_lstsize(*a) <= 5)
-		return;	
+		return ;
 	assign_index(*a);
 	sorting_by_chunk(a, b, lst_arg);
 	while (*b)

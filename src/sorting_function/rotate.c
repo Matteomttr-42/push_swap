@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:38:25 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/03 11:44:13 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/08 09:25:39 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
@@ -23,8 +23,7 @@ void	rotate(t_list **lst, char *lst_char, t_count *lst_arg)
 	tmp->next->next = NULL;
 	if (lst_char)
 	{
-		if (!lst_arg->count_only)
-			ft_dprintf(1, "%s\n", lst_char);
+		ft_dprintf(1, "%s\n", lst_char);
 		ft_save(lst_char, lst_arg);
 	}
 	return ;
@@ -34,8 +33,7 @@ void	dual_rotate(t_list **a, t_list **b, t_count *lst_arg)
 {
 	rotate(a, NULL, lst_arg);
 	rotate(b, NULL, lst_arg);
-	if (!lst_arg->count_only)
-		ft_dprintf(1, "rr\n");
+	ft_dprintf(1, "rr\n");
 	ft_save("rr", lst_arg);
 	return ;
 }
@@ -52,8 +50,7 @@ void	reverse_rotate(t_list **lst, char *lst_char, t_count *lst_arg)
 	tmp->next = NULL;
 	if (lst_char)
 	{
-		if (!lst_arg->count_only)
-			ft_dprintf(1, "%s\n", lst_char);
+		ft_dprintf(1, "%s\n", lst_char);
 		ft_save(lst_char, lst_arg);
 	}
 	return ;
@@ -63,8 +60,7 @@ void	dual_reverse_rotate(t_list **a, t_list **b, t_count *lst_arg)
 {
 	reverse_rotate(a, NULL, lst_arg);
 	reverse_rotate(b, NULL, lst_arg);
-	if (!lst_arg->count_only)
-		ft_dprintf(1, "rrr\n");
+	ft_dprintf(1, "rrr\n");
 	ft_save("rrr", lst_arg);
 	return ;
 }

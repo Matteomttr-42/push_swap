@@ -37,7 +37,6 @@ typedef struct s_count
 	int		complex;
 	int		adaptive;
 	int		bench;
-	int		count_only;
 }			t_count;
 
 void		ft_sort(t_count *f, t_list **sk_a, t_list **sk_b, float *d);

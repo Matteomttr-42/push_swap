@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 14:06:25 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/03 11:43:59 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/08 09:25:23 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
@@ -21,8 +21,7 @@ void	push(t_list **add, t_list **taken, char *lst_char, t_count *lst_arg)
 	*taken = (*taken)->next;
 	tmp->next = *add;
 	*add = tmp;
-	if (!lst_arg->count_only)
-		ft_dprintf(1, "%s\n", lst_char);
+	ft_dprintf(1, "%s\n", lst_char);
 	ft_save(lst_char, lst_arg);
 	return ;
 }

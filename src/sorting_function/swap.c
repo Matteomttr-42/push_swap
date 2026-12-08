@@ -6,7 +6,7 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:44:45 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/05 15:42:56 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/08 09:25:47 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,7 @@ void	swap(t_list **lst, char *lst_char, t_count *lst_arg)
 	(*lst)->next = tmp;
 	if (lst_char)
 	{
-		if (!lst_arg->count_only)
-			ft_dprintf(1, "%s\n", lst_char);
+		ft_dprintf(1, "%s\n", lst_char);
 		ft_save(lst_char, lst_arg);
 	}
 	return ;
@@ -33,8 +32,7 @@ void	dual_swap(t_list **a, t_list **b, t_count *lst_arg)
 {
 	swap(a, NULL, lst_arg);
 	swap(b, NULL, lst_arg);
-	if (!lst_arg->count_only)
-		ft_dprintf(1, "ss\n");
+	ft_dprintf(1, "ss\n");
 	ft_save("ss", lst_arg);
 	return ;
 }
