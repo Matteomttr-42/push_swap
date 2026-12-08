@@ -50,8 +50,6 @@ void		dual_rotate(t_list **a, t_list **b, t_count *lst_arg);
 void		reverse_rotate(t_list **lst, char *lst_char, t_count *lst_arg);
 void		dual_reverse_rotate(t_list **a, t_list **b, t_count *lst_arg);
 void		ft_save(char *lst_char, t_count *lst);
-int			lst_is_sort(t_list *lst);
-void		print_lst(t_list *lst);
 int			take_less(t_list *tmp);
 int			take_more(t_list *tmp);
 void		selection_sort(t_list **lst, t_list **lst2, t_count *lst_arg);
@@ -59,6 +57,6 @@ void		chunk_based_sorting(t_list **a, t_list **b, t_count *lst_arg);
 void		ft_bench(t_count *lst_arg, float disorder);
 void		radix_sort_adaptation(t_list **a, t_list **b, t_count *lst_arg);
 void		flag_search(char **argv, t_count *flag);
-int			size_lst(t_count *lst_arg);
+
 
 #endif
