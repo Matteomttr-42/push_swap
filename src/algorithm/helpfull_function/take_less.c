@@ -1,31 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   take_more.c                                        :+:      :+:    :+:   */
+/*   take_less.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 14:06:32 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/06 15:04:51 by qumessen         ###   ########.fr       */
+/*   Created: 2026/11/29 13:53:21 by qumessen          #+#    #+#             */
+/*   Updated: 2026/12/06 15:04:32 by qumessen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "../../push_swap.h"
+#include "../../../push_swap.h"
 
-// find the biggest number in the list, and return is index in negatif if the index is below the half of the max index
-int	take_more(t_list *tmp)
+int	take_less(t_list *tmp)
 {
 	int	i;
 	int	j;
-	int	more;
+	int	less;
 
 	i = 0;
 	j = 0;
-	more = tmp->content;
+	less = tmp->content;
 	while (tmp)
 	{
-		if (tmp->content > more)
+		if (tmp->content < less)
 		{
-			more = tmp->content;
+			less = tmp->content;
 			i = j;
 		}
 		tmp = tmp->next;

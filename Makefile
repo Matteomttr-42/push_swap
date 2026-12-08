@@ -14,16 +14,14 @@ SRCS= \
 		$(SRC_DIR)/sorting_function/push.c \
 		$(SRC_DIR)/sorting_function/rotate.c \
 		$(SRC_DIR)/sorting_function/swap.c \
-		$(SRC_DIR)/simple_algorithm/selection_sort.c \
+		$(SRC_DIR)/algorithm/selection_sort.c \
 		$(SRC_DIR)/parse/get_tab.c \
-		$(SRC_DIR)/medium_algorithm/chunk_based_sorting.c \
-		$(SRC_DIR)/helpfull_function/lst_is_sort.c \
-		$(SRC_DIR)/helpfull_function/print_lst.c \
-		$(SRC_DIR)/helpfull_function/take_less.c \
-		$(SRC_DIR)/helpfull_function/take_more.c \
+		$(SRC_DIR)/algorithm/chunk_based_sorting.c \
+		$(SRC_DIR)/algorithm/helpfull_function/take_less.c \
+		$(SRC_DIR)/algorithm/helpfull_function/take_more.c \
 		$(SRC_DIR)/sorting_function/ft_save.c \
 		$(SRC_DIR)/bench_mode/bench.c \
-		$(SRC_DIR)/complex_algorithm/radix_sort_adaptation.c \
+		$(SRC_DIR)/algorithm/radix_sort_adaptation.c \
 		$(SRC_DIR)/parse/get_flag.c \
 		
 OBJS = $(SRCS:%.c=%.o)

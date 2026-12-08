@@ -1,23 +1,36 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   lst_is_sort.c                                      :+:      :+:    :+:   */
+/*   take_more.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 13:55:16 by qumessen          #+#    #+#             */
-/*   Updated: 2026/11/29 13:55:35 by qumessen         ###   ########.fr       */
+/*   Created: 2026/11/29 14:06:32 by qumessen          #+#    #+#             */
+/*   Updated: 2026/12/06 15:04:51 by qumessen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "../../push_swap.h"
+#include "../../../push_swap.h"
 
-int	lst_is_sort(t_list *lst)
+int	take_more(t_list *tmp)
 {
-	while (lst->next)
+	int	i;
+	int	j;
+	int	more;
+
+	i = 0;
+	j = 0;
+	more = tmp->content;
+	while (tmp)
 	{
-		if (lst->content > lst->next->content)
-			return (0);
-		lst = lst->next;
+		if (tmp->content > more)
+		{
+			more = tmp->content;
+			i = j;
+		}
+		tmp = tmp->next;
+		j++;
 	}
-	return (1);
+	if (i > j / 2)
+		i = i * -1;
+	return (i);
 }

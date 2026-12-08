@@ -46,14 +46,13 @@ static char	*is_flag(char *str, char *tab)
 		|| !ft_strcmp(str, "--medium")
 		|| !ft_strcmp(str, "--bench")
 		|| !ft_strcmp(str, "--adaptive"))
-	{
-		tmp = ft_strjoin(tab, str);
-		free(tab);
-		tab = tmp;
-		tmp = ft_strjoin(tab, " ");
-		free(tab);
-		tab = tmp;
-	}
+		return (tab);
+	tmp = ft_strjoin(tab, str);
+	free(tab);
+	tab = tmp;
+	tmp = ft_strjoin(tab, " ");
+	free(tab);
+	tab = tmp;
 	return (tab);
 }
 
@@ -117,7 +116,7 @@ t_list	*get_tab(int argc, char **argv, t_count *flag)
 		return (NULL);
 	}
 	new_stack = ft_lstsplit(tab, ' ');
-	if (is_double(new_stack) || !new_stack)
+	if (!new_stack || is_double(new_stack))
 	{
 		if (new_stack)
 			ft_free(new_stack);
