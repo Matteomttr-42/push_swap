@@ -6,7 +6,7 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:28:26 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/04 17:33:49 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/08 11:13:55 by qumessen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,8 @@ static char	*get_word(char *str, int len)
 	i = 0;
 	j = 0;
 	tmp = ft_calloc(sizeof(char), (len + 1));
+	if (!tmp)
+		return (NULL);
 	if (str[i] == '-')
 	{
 		tmp[j] = str[i];
@@ -59,6 +61,8 @@ static char	*remove_zero(char *str)
 	int		len;
 	char	*tmp;
 
+	if (!str)
+		return (NULL);
 	len = len_remove_zero(str);
 	if (len == 0)
 		len++;

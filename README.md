@@ -13,7 +13,7 @@ The program embeds four strategies, selectable at runtime:
 
 | Flag         | Strategy                                                 | Complexity (in number of operations) |
 | ------------ | -------------------------------------------------------- | ------------------------------------ |
-| `--simple`   | <Selection sort adaptation>                              | O(n²)                                |
+| `--simple`   | <Selection sort>                                         | O(n²)                                |
 | `--medium`   | <Chunk-based sort>                                       | O(n√n)                               |
 | `--complex`  | <Radix sort (LSD)>                                       | O(n log n)                           |
 | `--adaptive` | Chooses one of the above from the disorder (**default**) | depends on disorder                  |
@@ -61,7 +61,7 @@ the shortest direction (`ra` or `rra`), push it to `b`. Finally push everything
 back to `a`.>
 Each of the n extractions costs at most n/2 rotations + 1 push, so O(n²) operations.
 
-### Medium: <Chunks> — O(n√n)
+### Medium: <Chunks-based sort> — O(n√n)
 
 <Values are normalized to ranks 0..n-1 and split into ~√n chunks. Chunks are
 pushed to `b` one after another, then elements are brought back to `a` from
@@ -69,7 +69,7 @@ the largest to the smallest using the shortest rotation.>
 There are √n chunks of √n elements, and each element costs about O(√n)
 rotations, so O(n√n) operations.
 
-### Complex: <Radix sort LSD> — O(n log n)
+### Complex: <Radix sort (LSD)> — O(n log n)
 
 <Values are normalized to ranks. For each bit (from the least significant),
 elements with bit 0 are pushed to `b`, the others are rotated, then
