@@ -54,53 +54,53 @@ Disorder = `mistakes / total_pairs`, where a mistake is a pair `(i, j)`
 with `i < j` and `a[i] > a[j]`. It is computed **before** any move.
 0 = sorted, 1 = worst order.
 
-### Simple: <Selection sort> — O(n²)
+### Simple: Selection sort — O(n²)
 
-<Repeatedly find the smallest element in `a`, rotate it to the top using
+Repeatedly find the smallest element in `a`, rotate it to the top using
 the shortest direction (`ra` or `rra`), push it to `b`. Finally push everything
-back to `a`.>
+back to `a`.
 Each of the n extractions costs at most n/2 rotations + 1 push, so O(n²) operations.
 
-### Medium: <Chunks-based sort> — O(n√n)
+### Medium: Chunks-based sort — O(n√n)
 
-<Values are normalized to ranks 0..n-1 and split into ~√n chunks. Chunks are
+Values are normalized to ranks 0..n-1 and split into ~√n chunks. Chunks are
 pushed to `b` one after another, then elements are brought back to `a` from
-the largest to the smallest using the shortest rotation.>
+the largest to the smallest using the shortest rotation.
 There are √n chunks of √n elements, and each element costs about O(√n)
 rotations, so O(n√n) operations.
 
-### Complex: <Radix sort (LSD)> — O(n log n)
+### Complex: Radix sort (LSD) — O(n log n)
 
-<Values are normalized to ranks. For each bit (from the least significant),
+Values are normalized to ranks. For each bit (from the least significant),
 elements with bit 0 are pushed to `b`, the others are rotated, then
-everything is pushed back to `a`.>
+everything is pushed back to `a`.
 There are ⌈log₂ n⌉ passes and each pass costs O(n) operations, so O(n log n).
 
 ### Adaptive
 
 | Disorder        | Method used | Complexity |
 |-----------------|-------------|------------|
-| < 0.2           | <Simple>    | O(n²)      |
-| 0.2 ≤ d < 0.5   | <Medium>    | O(n√n)     |
-| ≥ 0.5           | <Complex>   | O(n log n) |
+| < 0.2           | Simple    | O(n²)      |
+| 0.2 ≤ d < 0.5   | Medium    | O(n√n)     |
+| ≥ 0.5           | Complex   | O(n log n) |
 
 ## Contributions
 
 - **qumessen**: simple, medium and complex algorithm. Sorting function and Helpfull function.
-- **mamatter**: Makefile, all .h, bench, main, parsing, redirection function.
+- **mamatter**: Makefile, all .h, bench, main, parsing, redirection function and the necessary checks.
 
 Both members reviewed and understand the whole code.
 
 ## Resources
 
 - Subject of the project (push_swap, 42)
-- <Radix sort / chunk sort tutorials
+- Radix sort / chunk sort tutorials
 - Nda-cuhn push_swap Vizualiser
 - Nda-cuhn push_swap Testeur
 
 ### Use of AI
 
-AI was used for: ChatGPT was use for a better comprehension of fonctions, and complexe mathematical expresion
-and proofreading this README.
-Claude was used to help find potential errors in the code
+AI was used for: 
+ChatGPT was used for a better comprehension of functions, complex mathematical expressions and proofreading this README.
+Claude was used to help find potential errors in the code.
 All AI-generated content was reviewed, tested and is understood by both members.
