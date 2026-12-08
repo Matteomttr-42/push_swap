@@ -6,13 +6,13 @@
 /*   By: mamatter <mamatter@student.42angouleme.fr> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:39:02 by mamatter          #+#    #+#             */
-/*   Updated: 2026/12/07 16:01:15 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:46:23 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-int	size_lst(t_count *lst_arg)
+static int	size_lst(t_count *lst_arg)
 {
 	return (lst_arg->sa + lst_arg->sb + lst_arg->ss + lst_arg->pa
 		+ lst_arg->pb + lst_arg->ra + lst_arg->rb + lst_arg->rr + lst_arg->rra

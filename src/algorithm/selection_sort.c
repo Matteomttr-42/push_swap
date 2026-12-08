@@ -6,12 +6,10 @@
 /*   By: qumessen <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:30:31 by qumessen          #+#    #+#             */
-/*   Updated: 2026/12/08 10:50:59 by mamatter         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:47:17 by mamatter         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "../../push_swap.h"
-#include <stdio.h>
-#include <stdbool.h>
 
 static void	long_s(t_list **a, t_list **b, int less, t_count *lst_arg)
 {

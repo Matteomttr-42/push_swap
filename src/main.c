@@ -46,6 +46,7 @@ int	main(int argc, char **argv)
 
 	if (argc < 2)
 		return (1);
+	sk_a = NULL;
 	sk_b = NULL;
 	swapper(argc, argv, &sk_a, &sk_b);
 	ft_free(sk_b);

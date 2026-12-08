@@ -68,7 +68,10 @@ static char	*fill_tab(int argc, char **argv)
 		while (argv[i])
 		{
 			if (!ft_strcmp(argv[i], " ") || !ft_strcmp(argv[i], ""))
+			{
+				free(tab);
 				return (NULL);
+			}
 			tab = is_flag(argv[i], tab);
 			i++;
 		}

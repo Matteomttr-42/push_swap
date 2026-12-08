@@ -13,9 +13,9 @@ The program embeds four strategies, selectable at runtime:
 
 | Flag         | Strategy                                                 | Complexity (in number of operations) |
 | ------------ | -------------------------------------------------------- | ------------------------------------ |
-| `--simple`   | <Selection sort>                                         | O(n²)                                |
-| `--medium`   | <Chunk-based sort>                                       | O(n√n)                               |
-| `--complex`  | <Radix sort (LSD)>                                       | O(n log n)                           |
+| `--simple`   | Selection sort                                         | O(n²)                                |
+| `--medium`   | Chunk-based sort                                       | O(n√n)                               |
+| `--complex`  | Radix sort (LSD)                                       | O(n log n)                           |
 | `--adaptive` | Chooses one of the above from the disorder (**default**) | depends on disorder                  |
 
 ## Instructions
