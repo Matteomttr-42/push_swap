@@ -58,5 +58,4 @@ void		ft_bench(t_count *lst_arg, float disorder);
 void		radix_sort_adaptation(t_list **a, t_list **b, t_count *lst_arg);
 void		flag_search(char **argv, t_count *flag);
 
-
 #endif
